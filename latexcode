@@ -1,0 +1,2152 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[left=1.25in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{ragged2e}
+
+% Bold numbered figure and table captions.
+\captionsetup{labelfont=bf,textfont=bf}
+
+% Full-width, properly justified explanatory text below each figure/table.
+\newcommand{\figdescription}[1]{%
+    \par\smallskip
+    {\normalsize\justifying\noindent #1\par}
+}
+\newcommand{\tabledescription}[1]{%
+    \par\smallskip
+    {\normalsize\justifying\noindent #1\par}
+}
+
+
+\usepackage{float}
+\usepackage{longtable}
+
+\onehalfspacing
+
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{25pt}
+\setlength{\footskip}{25pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\Large\centering} % formatting
+  {CHAPTER \thechapter}                  % chapter number
+  {10pt}                                 % space between number and title
+  {\Large}  
+% Adjust chapter spacing
+\titlespacing{\chapter}{0pt}{-30pt}{10pt}
+% ----------------------------- %
+% Header and Footer Styles      %
+% ----------------------------- %
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\textit{KALINOVA : Rebirth to Kali Operating System}}
+\fancyfoot[L]{\small AY 2026--27}
+\fancyfoot[C]{\small Dept. of CSE (AI \& ML)}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.8pt} 
+
+% Front matter custom page style
+\fancypagestyle{frontmatter}{
+    \fancyhf{}
+    \fancyhead[R]{\small\textit{KALINOVA : Rebirth to Kali Operating System}}
+    \fancyfoot[L]{\small AY 2026--27}
+    \fancyfoot[C]{\small Dept. of CSE (AI \& ML)}
+    \fancyfoot[R]{\small Page \thepage}
+    \renewcommand{\headrulewidth}{0.8pt}
+    \renewcommand{\footrulewidth}{0.8pt}
+}
+
+% Chapter-opening pages use the same header/footer in the main matter.
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[R]{\small\textit{KALINOVA : Rebirth to Kali Operating System}}
+    \fancyfoot[L]{\small AY 2026--27}
+    \fancyfoot[C]{\small Dept. of CSE (AI \& ML)}
+    \fancyfoot[R]{\small Page \thepage}
+    \renewcommand{\headrulewidth}{0.8pt}
+    \renewcommand{\footrulewidth}{0.8pt}
+}
+
+% =============================
+% DOCUMENT STARTS
+% =============================
+\begin{document}
+
+% =============================
+% FRONT MATTER (Roman numbering)
+% =============================
+ \fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[R]{\small\textit{KALINOVA: Rebirth to Kali Operating System}}
+  \fancyfoot[L]{\small AY 2026--27}
+  \fancyfoot[C]{\small Dept. of CSE (AI \& ML)}
+  \fancyfoot[R]{\small Page \thepage}
+  \renewcommand{\headrulewidth}{0.8pt}
+  \renewcommand{\footrulewidth}{0.8pt}
+}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\pagestyle{frontmatter}
+
+
+% -------- Acknowledgement --------
+\chapter*{\centering\Large\bfseries ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENT}
+\pagestyle{frontmatter}
+  \begin{spacing}{1.65}
+
+
+\noindent
+\hspace*{0.3in}It is our pleasure to express our heartfelt thanks to
+\textbf{Ms. Harshitha Amin, Assistant Professor, Department of
+Computer Science and Engineering (Artificial Intelligence \& Machine
+Learning)}, for her supervision and guidance, which enabled us to
+understand and successfully develop this project.
+
+\noindent
+We are indebted to \textbf{Dr. Chanchal Antony, Professor and Head of
+the Department of Computer Science and Engineering (Artificial
+Intelligence \& Machine Learning)}, and \textbf{Dr. Ashok Kumar T,
+Principal}, for their valuable advice and suggestions at various stages
+of this work.
+
+\noindent
+\hspace*{0.3in}We also extend our sincere thanks to
+\textbf{Dr. A.J. Shetty, Hon'ble President of Laxmi Memorial Education
+Trust\textsuperscript{\textregistered}, Mr. Prashanth Shetty,
+Vice-President, and Dr Jayaprakash Rao, Campus Director}, for providing
+us with a conducive learning environment and the necessary library and
+laboratory facilities.
+
+\noindent
+\hspace*{0.3in}Lastly, we take this opportunity to offer our regards to
+all of those who have supported us directly or indirectly in the
+successful completion of this project work.
+
+\begin{flushright}
+   \begin{tabular}{cc}
+       
+      \hspace{-15em}   \textbf{Name of the Students}  \hspace{2em}    & \textbf{USN} \\
+     
+\hspace{-15em} \textbf{POOJA }  \hspace{2em}  & \textbf{4JK23CI036} \\
+ \hspace{-15em}    \textbf{PRAJWAL R POOJARY} \hspace{2em}   & \textbf{4JK23CI037}\\
+\hspace{-15em}       \textbf{SHRAVYASHREE M S}  \hspace{2em}  & \textbf{4JK23CI053} \\
+\hspace{-15em}     \textbf{ SHREYANK} \hspace{2em}   & \textbf{4JK23CI054} \\
+       
+    \end{tabular}
+
+\end{flushright}
+  \end{spacing}
+% -------- Abstract --------
+\chapter*{\centering\Large\bfseries ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\pagestyle{frontmatter}
+Penetration testing and vulnerability assessment on Linux, particularly Kali Linux, usually depend on separate command-line tools like Nmap, Nikto, SQLmap and Hydra. These tools are powerful, but using them individually makes testing slow and complicated. An analyst must enter each command, read output in multiple formats, identify vulnerabilities, assess risk and manage each stage individually. This is particularly hard for a beginner, since it’s hard to keep track of the ports, services, vulnerabilities and threats found, or to see the overall security status of a system.
+
+
+
+That’s where Kali-Nova steps in. It is an asynchronous desktop cybersecurity work control center. Build with Python and PyQt6. Its graphical interface allows users to launch security tools without depending on the command line only. It also supports two-way terminal interaction in real time, so you can run commands and watch the output inside the application instead of having multiple terminal windows open.
+
+
+
+The application is composed of several parts. The Global State Engine (AppState) handles the application and testing states. The asynchronous Event and Port Parsing Engine uses regular expressions to extract useful information from tool output. The Dynamic Threat Risk Engine ranks the security issues it finds, so users can see how serious they could be. Lightweight Machine Learning Scenario Advisor Provides Softmax based inference to provide help on scenarios with no external machine learning runtime.
+
+
+
+
+Users can work from one high-contrast dashboard with an animated radar view of the network, a radial risk indicator and a live port matrix for easier assessment result following. The system also generates commands, analyses the output of tools, scores risk, keeps a history of sessions and generates reports to keep the assessment records organised.
+
+
+The workability and reliability of the main components of Kali-Nova was tested using 82 automated test suites. Essentially, the project combines a number of security tools and analysis features in a single platform. The goal is to reduce manual effort and make security testing easier for both newcomers and veterans by incorporating command execution, vulnerability scanning, risk assessment, machine learning assistance, remediation guidance and visual monitoring.
+
+
+
+
+
+\clearpage
+
+
+
+
+% -------- Table of Contents --------
+\fancypagestyle{frontmatter}{
+    \fancyhf{} % Clear old headers/footers
+    \fancyhead[R]{\small\textit{KALINOVA: Rebirth to Kali Operating System}}
+    \fancyfoot[L]{\small AY 2026--27}
+    \fancyfoot[C]{\small Dept. of CSE (AI \& ML)}
+    \fancyfoot[R]{\small Page \thepage}
+    \renewcommand{\headrulewidth}{0.8pt}
+    \renewcommand{\footrulewidth}{0.8pt}
+}
+\renewcommand{\contentsname}{\centering\Large\bfseries CONTENTS}
+\tableofcontents
+\pagestyle{frontmatter}
+\clearpage
+
+% -------- List of Figures --------
+\fancypagestyle{frontmatter}{
+    \fancyhf{} % Clear old headers/footers
+    \fancyhead[R]{\small\textit{KALINOVA: Rebirth to Kali Operating System}}
+    \fancyfoot[L]{\small AY 2026--27}
+    \fancyfoot[C]{\small Dept. of CSE (AI \& ML)}
+    \fancyfoot[R]{\small Page \thepage}
+    \renewcommand{\headrulewidth}{0.8pt}
+    \renewcommand{\footrulewidth}{0.8pt}
+}
+\renewcommand{\listfigurename}{\centering\Large\bfseries List of Figures}
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\pagestyle{frontmatter}
+\clearpage
+
+% -------- List of Tables --------
+\renewcommand{\listtablename}{\centering\Large\bfseries List of Tables}
+\addcontentsline{toc}{chapter}{List of Tables}
+\pagestyle{frontmatter}
+
+\listoftables
+\clearpage
+
+% =============================
+% MAIN MATTER (Arabic numbering)
+% =============================
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[R]{\small\textit{KALINOVA: Rebirth to Kali Operating System}}
+  \fancyfoot[L]{\small AY 2026--27}
+  \fancyfoot[C]{\small Dept. of CSE (AI \& ML)}
+  \fancyfoot[R]{\small Page \thepage}
+  \renewcommand{\headrulewidth}{0.8pt}
+  \renewcommand{\footrulewidth}{0.8pt}
+}
+\pagenumbering{arabic}
+\pagestyle{plain}
+
+
+\chapter{Introduction}
+
+\section{Introduction}
+
+It contains tools for information gathering, network scanning, vulnerability assessment, web testing, password security and digital forensics. Many of them however are command line only and expect the user to remember long commands and parameters which is hard for a beginner. KaliNova is a GUI based penetration testing platform for simplifying the use of selected Kali Linux tools. The user selects a tool, fills in the parameters, runs it and reads the results in a structured form. All the tools are categorised by function which makes it easy to find the right tool for the job. You can input IP addresses, domains, URLs and network ranges into the platform and it will run the tool you chose and display the output in the interface. Less repeated work in the terminal.It is intended for students, beginners, researchers and security professionals. It also opens up possibilities for future features such as deeper AI-assisted result analysis, automated security recommendations, advanced reporting, richer visualisation and threat-intelligence integration. KaliNova is intended to be used only for authorised and ethical testing and attempts to fill the gap between powerful command line tools and user friendly graphical interfaces. Development was done with usability, modularity and extensibility in mind. The system is suitable for both cybersecurity education and controlled assessment environments, as new tools and features can be added without major changes to the interface.Bundling multiple utilities into one application also makes testing more organised, and helps users to understand what each tool does, as its function and results are clearly shown. This allows the system to support both learning and practical security testing in a controlled environment.
+\chapter{Literature Survey}
+
+\section{Literature Survey}
+
+Sommestad et al. proposed a Cyber Security Modelling Language (CSML) for assessing the vulnerability of enterprise system architectures. Their work focuses on representing system architectures and identifying potential security weaknesses through a structured modelling approach. The study demonstrates how security modelling can help organisations understand vulnerabilities and evaluate the security of complex enterprise environments. However, the approach mainly concentrates on architectural vulnerability assessment and does not provide an integrated platform for executing penetration-testing tools or monitoring their outputs in real time. This limitation highlights the need for a practical system that combines vulnerability assessment with direct security tool execution and centralised monitoring. \textbf{[1]}
+
+Weidman presented practical penetration-testing methodologies in \textit{Penetration Testing: A Hands-On Introduction to Hacking}. The work explains different stages of penetration testing, including information gathering, scanning, vulnerability identification, exploitation, and post-exploitation activities. It also discusses several tools and techniques used by security professionals to evaluate the security of systems and networks. Although the book provides a strong practical foundation for penetration testing, many of the described activities require users to manually execute individual commands and interpret their outputs. This can make the overall process difficult for beginners and demonstrates the usefulness of a graphical platform that can simplify and organise these activities. \textbf{[2]}
+
+Sarraute et al. investigated the application of Partially Observable Markov Decision Processes (POMDPs) to penetration testing and introduced methods for dealing with uncertainty during attack planning. Their research considers penetration testing as a sequential decision-making problem in which an attacker may not have complete information about the target system. The study demonstrates how intelligent decision-making techniques can improve the selection of actions during a penetration test. However, the approach is primarily focused on mathematical modelling and automated decision-making rather than providing a complete user-oriented penetration-testing environment. Kali-Nova extends this general concept of intelligent security assistance through its Machine Learning Scenario Advisor and automated analysis features. \textbf{[3]}
+
+Zhou et al. presented a survey of autonomous penetration-testing techniques based on reinforcement learning. The study examined how reinforcement learning can be used to automate attack planning, target exploration, and decision-making during penetration tests. The research highlights the potential of machine learning to reduce manual effort and enable security systems to adapt their actions according to the observed environment. However, reinforcement-learning-based approaches can require significant training data, computational resources, and complex learning environments. Kali-Nova follows a lightweight approach by incorporating a Machine Learning Scenario Advisor that provides scenario-based assistance without requiring a large external machine learning runtime. \textbf{[4]}
+
+Rahim et al. studied automated attack-surface reduction for enterprise networks. Their work focuses on identifying exposed services and reducing unnecessary attack surfaces to improve the overall security of networked systems. Automated attack-surface analysis can help security professionals prioritise exposed components and reduce potential entry points for attackers. However, the study primarily concentrates on enterprise network management and attack-surface reduction rather than providing a complete interactive penetration-testing environment. Kali-Nova incorporates network and port analysis into a unified interface, allowing users to observe discovered services and security information as part of the overall assessment workflow. \textbf{[5]}
+
+Ismail et al. conducted a survey of Security Orchestration, Automation, and Response (SOAR) systems and highlighted the importance of integrating security tools and automating repetitive security operations. SOAR approaches help security teams coordinate different security functions and improve the efficiency of security monitoring and incident response. The study demonstrates that centralised security automation can reduce manual effort and improve the consistency of security operations. However, many SOAR solutions are designed for enterprise-level security operations and may involve complex infrastructures. Kali-Nova applies similar orchestration principles at the desktop level by bringing multiple penetration-testing tools, automated parsing, risk assessment, and visualisation into a single cybersecurity control centre. \textbf{[6]}
+
+Ferrag et al. examined the applications of Generative Artificial Intelligence and Large Language Models in cybersecurity. Their work discusses the use of AI for areas such as threat detection, vulnerability assessment, security analysis, incident response, and cybersecurity automation. The study demonstrates the growing potential of generative AI to assist security professionals in understanding complex security information and improving operational efficiency. However, AI-based cybersecurity systems can depend on external models, APIs, or significant computational resources. Kali-Nova incorporates AI-assisted diagnostic functionality while maintaining a lightweight desktop architecture, allowing identified vulnerabilities to be analysed and associated with CVSS metrics and remediation recommendations. \textbf{[7]}
+
+Deng et al. introduced PentestGPT, an LLM-empowered framework for assisting with automated penetration testing. The system demonstrates how large language models can support penetration testers by helping with security reasoning, task planning, and interaction with penetration-testing processes. This work highlights the potential of AI-assisted penetration testing to reduce the amount of manual reasoning required during complex security assessments. However, LLM-based systems may depend on external model infrastructure and may not provide all security tools, visualisation components, and risk-analysis features within a single native desktop environment. Kali-Nova builds on the concept of AI-assisted security analysis by incorporating an AI Copilot Diagnostic Subsystem together with traditional security tools and a graphical cybersecurity dashboard. \textbf{[8]}
+
+The Forum of Incident Response and Security Teams (FIRST) published the Common Vulnerability Scoring System (CVSS) Version 3.1 specification to provide a standardised method for evaluating the severity of security vulnerabilities. CVSS considers factors such as exploitability, impact, attack vector, attack complexity, privileges required, and user interaction to generate a numerical severity score. The framework helps security professionals prioritise vulnerabilities and determine which issues require greater attention. Kali-Nova uses CVSS v3.1 concepts within its vulnerability analysis process to provide a structured understanding of discovered security issues and support risk-based prioritisation and remediation guidance. \textbf{[9]}
+
+Lyon's \textit{Nmap Network Scanning} provides comprehensive information about Nmap, a widely used network discovery and security auditing tool. Nmap can identify hosts, open ports, running services, and other characteristics of a network environment. Its capabilities make it an important component of penetration testing and network security assessment. However, Nmap is primarily operated through command-line commands, requiring users to understand command syntax and interpret textual scan results. Kali-Nova integrates Nmap-based scanning into a graphical environment and processes relevant scan information, including discovered ports and services, to provide users with a more organised view of the target environment. \textbf{[10]}
+
+Damele and Stampar developed SQLmap, an automated tool for detecting and testing SQL injection vulnerabilities and performing database-related security testing. SQLmap automates several stages of SQL injection assessment and provides security testers with detailed command-line functionality. While the tool is highly useful for specialised vulnerability testing, its command-line interface requires users to select appropriate options and interpret the resulting outputs manually. Kali-Nova aims to simplify such tool usage by providing guided interfaces for command execution and integrating the resulting security information into a centralised dashboard for easier analysis and monitoring. \textbf{[11]}
+
+THC-Hydra, developed by van Hauser and D. Maciejak, is a network login-cracking tool designed to perform authentication testing against various network services. It is commonly used by security professionals during authorised penetration testing to evaluate the strength of authentication mechanisms. The tool supports multiple protocols and provides flexible command-line options for security assessment. However, like many traditional penetration-testing utilities, Hydra operates primarily through the command line and produces outputs that must be manually interpreted. Kali-Nova provides a graphical interface for organising security-tool operations and monitoring their outputs, helping users manage different testing activities from a centralised environment. \textbf{[12]}
+
+
+\section{Existing System}
+
+
+In Linux environments, penetration testing and vulnerability assessment are often carried out using a range of separate command-line interface (CLI) tools, many of which are available on platforms such as Kali Linux. Tools such as Nmap, Nikto, SQLmap, Hydra, and Metasploit are widely used for tasks like discovering devices on a network, scanning ports, identifying running services, finding vulnerabilities, testing web applications, auditing passwords, and checking authentication. Each tool is effective in its own area and gives security professionals a wide range of options for conducting different types of security assessments. Penetration testers, cybersecurity students, security researchers, and system administrators commonly use these tools to identify weaknesses in systems and networks. However, because most tools work independently, users need to learn and run separate commands, parameters, and options for each one.
+Traditional penetration-testing workflows can also make it difficult to keep a complete history of sessions and produce organised reports. Test results, commands, discovered services, vulnerabilities, risk details, and suggested fixes may be saved in different places or recorded manually. Keeping a structured history is especially useful when assessments are repeated, since it helps users compare earlier results with new findings and track changes in a system’s security posture. At the same time, manual record-keeping takes extra effort after testing and can lead to information being recorded inconsistently.
+Another challenge is making sense of the different outputs produced by security tools. Each tool may use its own format, terminology, severity ratings, and reporting style. Testers often have to review each output, identify the useful details, and connect them with findings from other tools. For instance, a port found by a network scanner may need to be linked to the service running on it before another tool can be used to investigate it further. Without automated parsing and correlation, this work falls to the tester, adding time and effort to the assessment.
+While individual cybersecurity tools offer extensive capabilities, their use as separate applications leaves important gaps in integration, automation, visualisation, centralised monitoring, intelligent assistance, and user guidance. In many cases, users still have to run commands manually and interpret each tool’s output themselves. The existing approach does not bring these activities together in one place, where multiple security tools can be managed, their results processed automatically, related findings connected, and important information presented clearly.
+These challenges point to the need for a unified cybersecurity platform that makes penetration-testing activities easier to manage while preserving the capabilities of established security tools. Kali-Nova is designed to address this need as a Python- and PyQt6-based desktop application that brings multiple cybersecurity utilities together in one interface. It offers guided command execution, live terminal output, automated event and port parsing, dynamic threat-risk assessment, machine learning-based scenario assistance, CVSS-based vulnerability analysis, AI-assisted diagnostics, session management, and graphical security visualisations. It also brings security findings together in a centralised view, helping users monitor discovered ports, services, vulnerabilities, and risk information from a single interface. By combining automation, intelligent assistance, visualisation, and established cybersecurity tools, Kali-Nova aims to make conventional penetration-testing workflows less fragmented and to provide a more organised, accessible, and efficient environment for authorised security assessments and vulnerability analysis.
+
+
+\section{Review Summary}
+
+In the proposed system, users can enter the required parameters, execute the corresponding tool, monitor its output in real time, and obtain automatically processed security information. The collected information is passed through different processing and analysis modules, including the Event and Port Parsing Engine, Dynamic Threat Risk Engine, Machine Learning Scenario Advisor, and AI Copilot Diagnostic Subsystem. The final results are presented through a centralised cybersecurity dashboard containing network information, detected services, vulnerabilities, risk levels, and remediation recommendations.
+
+The complete methodology consists of several stages, including requirement analysis, system architecture design, environment preparation, graphical interface development, security-tool integration, asynchronous command execution, output parsing, state management, threat-risk assessment, machine learning-based scenario analysis, AI-assisted vulnerability diagnosis, visualisation, session management, report generation, and system testing. Each stage contributes to the development of a reliable and user-friendly cybersecurity assessment platform.
+
+\section{Overview of the Proposed System}
+
+Kali-Nova is designed as a desktop-based cybersecurity control centre that brings several penetration-testing utilities together through one unified interface. Rather than asking users to open separate terminal windows and manually enter commands for each task, the application provides graphical forms for selecting an operation and entering its required parameters. Once the user has configured the operation, Kali-Nova builds the corresponding command and runs it asynchronously. This allows the application to remain responsive while the selected security tool is running.
+As the tool runs, Kali-Nova continuously captures its output and displays it within the application. This gives users a live view of the process and its results without requiring them to switch between the application and a separate terminal. At the same time, the parsing engine reviews the output to identify useful details, including IP addresses, open ports, services, scan states, warnings, errors, and indicators related to potential vulnerabilities. The extracted information is then stored in the application’s global state, where it can be accessed by other components. For example, the risk engine can use these details to support threat assessment, while the visualisation components can present relevant findings in a clearer, more organised way.
+The system is built around a modular architecture, with each major capability handled by a dedicated module. This approach makes it easier to develop, test, update, and maintain individual parts of the application without needing to redesign the entire system. The main modules include the User Interface Module, which provides the screens and controls through which users interact with Kali-Nova; the Tool Execution Module, which prepares and runs the selected security commands; and the Global State Engine, which stores and shares information across the application. The architecture also includes an Event and Port Parsing Engine for extracting key details from tool output, a Dynamic Threat Risk Engine for assessing identified risks, and a Machine Learning Scenario Advisor for offering lightweight assistance with assessment scenarios. In addition, the AI Copilot Diagnostic Subsystem supports the interpretation of findings, while the Visualisation Module presents security information graphically. The Session Management Module helps users organise and revisit assessment activity, and the Report Generation Module supports the preparation of structured reports based on the results.
+
+\section{Objectives of the Proposed Methodology}
+
+The main objectives of the proposed methodology are:
+
+\begin{itemize}
+    \item To develop a unified graphical interface for penetration testing and vulnerability assessment.
+    \item To integrate multiple cybersecurity tools into a single desktop application.
+    \item To reduce dependency on repeated manual command-line operations.
+    \item To provide real-time monitoring of security tool execution.
+    \item To automatically parse important information from heterogeneous tool outputs.
+    \item To maintain centralised application and testing state.
+    \item To calculate and visualise dynamic threat-risk information.
+    \item To provide lightweight machine learning-based scenario assistance.
+    \item To support AI-assisted vulnerability diagnosis and remediation guidance.
+    \item To provide CVSS-based vulnerability severity information.
+    \item To provide graphical visualisation of network and security information.
+    \item To maintain session history for security assessment activities.
+    \item To support structured reporting of penetration-testing results.
+    \item To provide a user-friendly environment suitable for both beginners and experienced users.
+\end{itemize}
+
+
+\section{Overall System Architecture}
+The \textbf{Parsing Layer} examines the raw output generated by cybersecurity tools and extracts the information relevant to an assessment. Depending on the tool and task, this may include discovered ports, running services, vulnerabilities, scan states, warnings, errors, and other findings. It organises these details into a clear, structured form so that the rest of the application can work with them. The structured information is then passed to the \textbf{Global State Engine}, which stores and manages data collected during the assessment. By maintaining a consistent view of the scan results, the Global State Engine helps different modules use the same information and work together effectively.
+The \textbf{Dynamic Threat Risk Engine} reviews assessment data to identify potential security concerns and estimate their associated risks. It considers findings such as discovered ports, running services, and identified vulnerabilities, helping users recognise which issues may warrant closer attention. This assessment gives users added context for interpreting scan results, rather than requiring them to consider each finding on its own. The \textbf{Machine Learning Scenario Advisor} offers additional support by helping users explore possible security scenarios and understand how findings relate to them. The \textbf{AI Copilot Diagnostic Subsystem} helps explain vulnerabilities and technical results in clearer, more accessible language. When appropriate, it can also suggest possible remediation measures for users to consider as they review their findings.
+The \textbf{Visualization Layer} presents analysed security information in a clearer and more accessible way. It uses dashboard elements such as network matrices, risk indicators, radar-style visualisations, charts, and status indicators. Together, these views help users identify notable findings, see how results relate to one another, and understand the broader security picture being assessed. Visual presentation can also make assessment results easier to review, without relying solely on lengthy tool output or manually comparing separate records.
+Finally, the \textbf{Session Management and Reporting Components} help users keep track of assessment activity over time. They maintain a history of previous sessions, record scan results, and allow users to revisit earlier assessments. This history can provide helpful context when comparing findings across sessions. These components also support the creation of structured security reports, bringing relevant findings, identified risks, and recommended corrective actions together in an organised format. As a result, assessment results are easier to review and share as part of an authorised assessment.
+Overall, Kali-Nova brings cybersecurity tools, automated analysis, risk assessment, visualisation, session tracking, and reporting together in a unified, layered architecture. Each component supports a different part of the assessment process, while the shared architecture helps them work together. By bringing these capabilities into one place, Kali-Nova aims to make security operations more accessible, consistent, and efficient. It provides users with an integrated environment for conducting cybersecurity assessments and reviewing the information they produce.
+
+
+
+% Figure 4.1
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/system_architecture.png}
+    \caption{Overall Architecture of Kali-Nova}
+\figdescription{Figure \thefigure\ shows the overall layered architecture of Kali-Nova and shows how the user interface, tool execution, parsing, state management, analysis, visualisation, and reporting components work together.}
+
+    \label{fig:system_architecture}
+\end{figure}
+
+\section{Architecture Components}
+
+\subsection{User Interface Layer}
+
+The User Interface (UI) layer provides the primary interaction between the user and the cybersecurity system. Kali-Nova uses PyQt6 to develop a desktop-based graphical interface. The interface is designed to provide access to different penetration-testing operations without requiring the user to manually type complex commands.
+
+The UI contains input forms, buttons, status indicators, terminal output areas, network information panels, risk indicators, and visualisation components. Each operation is organised into an understandable workflow so that users can provide the required parameters before executing a security tool.
+
+The interface also provides real-time feedback during command execution. This includes execution status, progress information, tool output, detected ports, identified services, warnings, and errors. The objective of the UI is to provide a centralised view of the complete assessment process.
+
+% Figure 4.2
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/main_dashboard.png}
+    \caption{Kali-Nova Main Dashboard}
+\figdescription{Figure \thefigure\ shows the main dashboard used to access the application's security tools, monitor activity, and view assessment information.}
+
+    \label{fig:main_dashboard}
+\end{figure}
+
+\subsection{Application Controller}
+
+The application controller coordinates communication between the graphical interface and the internal system modules. It receives user actions from the interface and determines which operation should be performed.
+
+For example, when the user selects a network scanning operation, the controller validates the input parameters, constructs the appropriate command, sends it to the execution module, and updates the interface with the current execution state.
+
+The controller also ensures that information generated by one module can be passed to another module in a structured manner.
+
+\subsection{Security Tool Integration Layer}
+
+The Security Tool Integration Layer provides the interface between Kali-Nova and external cybersecurity utilities. The system can integrate tools such as Nmap, Nikto, SQLmap, and Hydra depending on the authorised security assessment requirements.
+
+Each tool performs a specific security function. Nmap can be used for network discovery and port scanning, Nikto for web server assessment, SQLmap for SQL injection testing, and Hydra for authorised authentication testing.
+
+Rather than requiring users to manually construct every command, Kali-Nova provides guided input fields and generates the required command based on the selected options.
+
+% Figure 4.3
+\begin{figure}[H]
+    \centering
+   \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/tool_integration.png}
+    \caption{Security Tool Integration Workflow}
+\figdescription{Figure \thefigure\ shows how Kali-Nova connects with external security utilities and provides a common workflow for configuring and executing them.}
+
+    \label{fig:tool_integration}
+\end{figure}
+
+
+
+
+
+
+\section{Asynchronous Command Execution}
+A key design decision in Kali-Nova is to run security commands asynchronously. Some scans take a long time, particularly when they check many hosts, ports or services. If such a scan ran on the main interface thread, the window would slow down or stop responding. Kali-Nova avoids this by keeping tool execution separate from the interface, so a running scan does not stop the user from working with the application.
+
+When a scan is started, Kali-Nova passes the command to an execution component, and the external tool then runs independently of the interface. The dashboard stays usable while the process runs. Output is captured as soon as it appears and sent to both the display and the parsing engine. Users can therefore follow the command in real time, and the results are ready for further processing.
+
+The same design lets users monitor operations without the screen freezing. Progress indicators and status information are updated as execution continues. There is no need to wait for the whole scan to finish before seeing feedback; the output can be read step by step while keeping an eye on the current state of the operation.
+
+Overall, asynchronous execution gives a smoother experience. Users can use dashboard components during a scan while the system monitors each process and collects the output of the external tools. Seeing this information in time shows how an operation is going and draws attention to important results as they arrive. Separating the interface from tool execution also helps Kali-Nova handle failed commands, interruptions and other execution errors without crashing. Together, these features keep the interface responsive, use system resources efficiently and keep it connected to the tools running in the background.
+
+
+% Figure 4.4
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/network_visualization.png}
+    \caption{Asynchronous Command Execution}
+\figdescription{Figure \thefigure\ shows how security commands are executed separately from the graphical interface so that the application can remain responsive while output is received.}
+
+    \label{fig:async_execution}
+\end{figure}
+
+\section{Global State Engine}
+
+The Global State Engine, represented by the AppState component, is responsible for maintaining the current state of the application and security assessment.
+
+The state may include information such as:
+
+\begin{itemize}
+    \item Current target.
+    \item Selected security tool.
+    \item Current command.
+    \item Execution status.
+    \item Discovered IP addresses.
+    \item Open ports.
+    \item Detected services.
+    \item Vulnerability information.
+    \item Threat-risk values.
+    \item Session information.
+    \item Previous scan results.
+\end{itemize}
+
+Centralised state management prevents important information from becoming isolated within individual interface components. It also allows different modules to access the same assessment information when required.
+
+% Figure 4.5
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]{Kali-Nova-Figures-Folder/global_state.png}
+    \caption{Global State Management}
+\figdescription{Figure \thefigure\ shows how AppState maintains shared assessment information and makes it available to the different modules of Kali-Nova.}
+
+    \label{fig:global_state}
+\end{figure}
+
+
+\section{Event and Port Parsing Engine}
+
+The Event and Port Parsing Engine helps Kali-Nova make sense of the text produced by security tools. Scan results can contain a great deal of data, including port numbers, service names, IP addresses, warnings, errors, scan states and vulnerability details. Going through all of it by hand takes time, and important findings can be missed, especially when several tools are used. The parsing engine reads this output and arranges the useful parts into a clean structure that other components can use.
+
+The engine relies on regular expressions and event-driven processing to catch useful patterns as they appear. Whenever a tool writes output, the engine checks the text for data relevant to the assessment. On finding a match, it extracts the details, creates an event and sends the information to the state-management component. Because this happens continuously, Kali-Nova can act on results as soon as they arrive instead of waiting for the scan to end, which keeps the workflow quick.
+
+For example, an Nmap scan might report that a TCP port is open and name the service running on it. The parsing engine splits this into the port number, protocol, state and service name. If the output shows that port 22 is open with the SSH service, these details are stored in a structured record rather than left buried in a block of text. Kali-Nova can then show the finding in the network port matrix and pass it to the Dynamic Threat Risk Engine for further analysis.
+
+In short, the engine turns raw tool output into information that can be reviewed, visualised and reused by the rest of the application.
+
+
+% Figure 4.6
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/port_parsing.png}
+    \caption{Event and Port Parsing Process}
+\figdescription{Figure \thefigure\ shows the parsing workflow used to extract events, ports, services, and other relevant information from tool output.}
+
+    \label{fig:parsing_engine}
+\end{figure}
+
+\subsection{Port Detection Process}
+
+The port detection process consists of the following steps:
+
+\begin{enumerate}
+    \item Execute the selected network scanning tool.
+    \item Capture the generated output.
+    \item Identify lines containing port-related information.
+    \item Apply regular-expression matching.
+    \item Extract port number and protocol.
+    \item Identify service information where available.
+    \item Store the extracted information in AppState.
+    \item Update the network port matrix.
+    \item Pass relevant information to the threat-risk engine.
+\end{enumerate}
+
+% Figure 4.7
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]{Kali-Nova-Figures-Folder/port_detection_flowchart.png}
+    \caption{Port Detection Flowchart}
+\figdescription{Figure \thefigure\ shows the steps involved in capturing scan output, detecting port information, storing the results, and updating the dashboard.}
+
+    \label{fig:port_detection}
+\end{figure}
+
+\section{Dynamic Threat Risk Engine}
+
+The Dynamic Threat Risk Engine evaluates the security information collected during the assessment. The purpose of the engine is to provide a simplified representation of the potential security risk associated with discovered network elements and vulnerabilities.
+
+The risk assessment is designed to assist users in prioritising findings. A finding with a higher calculated risk can be displayed more prominently so that the user can investigate it further.
+
+% Figure 4.8
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/risk_engine.png}
+    \caption{Dynamic Threat Risk Assessment}
+\figdescription{Figure \thefigure\ shows how collected security findings are evaluated by the Dynamic Threat Risk Engine to produce risk information.}
+
+    \label{fig:risk_engine}
+\end{figure}
+
+\subsection{Risk Calculation}
+
+A generalised risk calculation can be represented as:
+
+\begin{equation}
+R = \sum_{i=1}^{n} w_i x_i
+\end{equation}
+
+where $R$ represents the overall risk value, $x_i$ represents an individual security indicator, and $w_i$ represents the corresponding weight assigned to that indicator.
+
+The calculated value can be normalised to an appropriate range for graphical representation. The exact weights can be adjusted according to the security requirements and testing environment.
+
+\section{Machine Learning Scenario Advisor}
+
+Kali-Nova incorporates a lightweight Machine Learning Scenario Advisor to provide additional assistance during security assessment. The objective of this component is not to replace the penetration tester but to provide scenario-based guidance using the information available within the application.
+
+The Softmax function can be represented as:
+
+\begin{equation}
+P(y_i) = \frac{e^{z_i}}{\sum_{j=1}^{n}e^{z_j}} 
+\end{equation}
+
+where $z_i$ represents the model output for class $i$ and $P(y_i)$ represents the corresponding probability.
+
+
+% Figure 4.9
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/ml_advisor.png}
+    \caption{Machine Learning Scenario Advisor}
+\figdescription{Figure \thefigure\ shows the Machine Learning Scenario Advisor, which uses available assessment information to provide lightweight scenario-based assistance.}
+
+    \label{fig:ml_advisor}
+\end{figure}
+
+\section{AI Copilot Diagnostic Subsystem}
+
+The AI Copilot Diagnostic Subsystem is designed to assist users in interpreting identified security vulnerabilities. Once a vulnerability or security issue is identified, the subsystem can correlate the available information with vulnerability severity indicators and provide diagnostic information.
+
+The subsystem focuses on presenting security information in an understandable form. It can provide details about the identified issue, potential impact, severity, and possible remediation actions.
+
+The diagnostic subsystem is intended to reduce the amount of manual research required to understand security findings while keeping the final security decision with the authorized security professional.
+
+% Figure 4.10
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/ai_copilot.png}
+    \caption{AI Copilot Diagnostic Workflow}
+\figdescription{Figure \thefigure\ shows the diagnostic workflow used to interpret security findings and provide vulnerability-related explanations and remediation guidance.}
+
+    \label{fig:ai_copilot}
+\end{figure}
+
+\section{CVSS-Based Vulnerability Assessment}
+
+Kali-Nova incorporates CVSS-based analysis to provide standardized vulnerability severity information. The Common Vulnerability Scoring System provides a structured approach for evaluating the severity of vulnerabilities.
+
+The system can associate identified vulnerabilities with relevant CVSS information and present the resulting severity in the dashboard. This enables users to distinguish between lower-impact findings and those that need more urgent mitigation.
+
+The vulnerability analysis process consists of:
+
+\begin{enumerate}
+    \item Identification of the security issue.
+    \item Collection of vulnerability information.
+    \item Identification of applicable CVSS metrics.
+    \item Calculation or retrieval of the severity information.
+    \item Classification of the vulnerability.
+    \item Presentation of the result in the dashboard.
+    \item Generation of remediation guidance.
+\end{enumerate}
+
+% Figure 4.11
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]{Kali-Nova-Figures-Folder/cvss_analysis.png}
+    \caption{CVSS-Based Vulnerability Assessment}
+\figdescription{Figure \thefigure\ shows the process of associating identified vulnerabilities with CVSS-based severity information for prioritisation.}
+
+    \label{fig:cvss}
+\end{figure}
+
+\section{Network Visualization Module}
+
+The Network Visualisation Module provides graphical representations of the security assessment results. The purpose of visualization is to reduce the effort required to interpret large amounts of textual information.
+
+The proposed interface includes a real-time network port matrix, radar-style visualization, risk indicators, and status information. The visualization can represent discovered hosts, ports, services, and security states in an organized manner.
+
+The radar visualisation provides an interactive representation of network activity, while the port matrix provides a structured representation of discovered network ports.
+
+% Figure 4.12
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/network_visualization.png}
+    \caption{Network Visualization Interface}
+\figdescription{Figure \thefigure\ shows the graphical network visualisation area used to present discovered network and security information.}
+
+    \label{fig:network_visualization}
+\end{figure}
+
+\section{Port Matrix}
+
+The real-time port matrix provides a structured representation of discovered ports and services. Each port can be associated with information such as:
+
+\begin{itemize}
+    \item Port number.
+    \item Protocol.
+    \item Current state.
+    \item Associated service.
+    \item Risk status.
+    \item Vulnerability information.
+\end{itemize}
+
+The matrix is updated whenever new information is detected by the parsing engine.
+
+% Figure 4.13
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/port_matrix.png}
+    \caption{Real-Time Network Port Matrix}
+\figdescription{Figure \thefigure\ shows the port matrix used to display discovered ports, protocols, services, states, and related risk information.}
+
+    \label{fig:port_matrix}
+\end{figure}
+
+\section{Radar Sweep Visualization}
+
+The radar sweep visualisation provides a graphical representation of network discovery and security activity. The animation is designed to improve situational awareness and provide an intuitive representation of the current network state.
+
+
+% Figure 4.14
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/radar_visualization.png}
+    \caption{Radar-Based Network Visualization}
+\figdescription{Figure \thefigure\ shows the radar-style visualisation used to provide a graphical view of network discovery and activity.}
+
+    \label{fig:radar}
+\end{figure}
+
+\section{Risk Gauge and Security Indicators}
+
+The dashboard contains graphical risk indicators that provide a simplified representation of the current security status. A radial gauge can be used to represent the calculated threat level.
+
+The risk indicator allows users to quickly identify changes in the security state without examining every individual scan result. Detailed information remains available through the corresponding vulnerability and network panels.
+
+% Figure 4.15
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Kali-Nova-Figures-Folder/risk_gauge.png}
+    \caption{Dynamic Threat Risk Gauge}
+\figdescription{Figure \thefigure\ shows the dashboard gauge used to present the calculated threat-risk level in a compact visual form.}
+
+    \label{fig:risk_gauge}
+\end{figure}
+
+\section{Tool Execution Workflow}
+
+The complete tool execution workflow begins when the user selects a security operation from the graphical interface. The user then enters the required target and configuration parameters. The system validates the input and constructs the appropriate command.
+
+The command is passed to the asynchronous execution layer, which starts the external security process. The generated output is streamed back to the application and displayed in the terminal panel. At the same time, the parsing engine analyses the output and extracts relevant security information.
+
+The extracted data is stored in the global state and forwarded to the risk engine and visualisation components. When applicable, the machine learning advisor and AI diagnostic subsystem are also invoked.
+
+% Figure 4.16
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/tool_execution_workflow.png}
+    \caption{Complete Tool Execution Workflow}
+\figdescription{Figure \thefigure\ shows the complete sequence from user input and command generation to execution, output processing, and presentation of results.}
+
+    \label{fig:tool_workflow}
+\end{figure}
+
+\section{Complete System Workflow}
+
+The complete workflow of Kali-Nova can be summarised as follows:
+
+\begin{enumerate}
+    \item Launch the Kali-Nova application.
+    \item Initialise the application state and required components.
+    \item Select the required cybersecurity operation.
+    \item Enter the target and operation parameters.
+    \item Validate the provided input.
+    \item Generate the required security-tool command.
+    \item Execute the command asynchronously.
+    \item Stream the output to the application interface.
+    \item Parse the output for relevant security information.
+    \item Update the global application state.
+    \item Analyse ports, services, and vulnerabilities.
+    \item Calculate dynamic threat-risk information.
+    \item Invoke machine learning assistance where applicable.
+    \item Perform AI-assisted diagnostic analysis.
+    \item Associate vulnerabilities with CVSS information.
+    \item Update graphical visualisations.
+    \item Store session information.
+    \item Generate or update the security report.
+    \item Display the final assessment information to the user.
+\end{enumerate}
+
+% Figure 4.17
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/complete_workflow.png}
+    \caption{Complete Kali-Nova System Workflow}
+\figdescription{Figure \thefigure\ shows the end-to-end workflow of Kali-Nova, including tool selection, execution, parsing, analysis, visualisation, session storage, and reporting.}
+
+    \label{fig:complete_workflow}
+\end{figure}
+
+\section{Data Flow of the Proposed System}
+
+The data flow begins with user input and continues through command generation, tool execution, output processing, analysis, and visualisation. User input is first validated before being passed to the appropriate tool integration component.
+
+The tool generates output, which is captured by the asynchronous execution layer. The parser then identifies useful information from the output. This information is stored in the application state and passed to analysis modules.
+
+The risk engine calculates the threat information, while the machine learning advisor and AI diagnostic subsystem provide additional analysis. Finally, the processed information is displayed through the dashboard and stored for session history and reporting.
+
+% Figure 4.18
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/data_flow_diagram.png}
+    \caption{Data Flow Diagram of Kali-Nova}
+\figdescription{Figure \thefigure\ shows how information moves between the user interface, security tools, processing modules, analysis components, and output facilities.}
+
+    \label{fig:data_flow}
+\end{figure}
+
+\section{Module-wise Methodology}
+
+The risk engine calculates threat information, while the machine-learning advisor and AI diagnostic subsystem add further analysis. The processed information is then presented on the dashboard and saved for session history and reporting.
+% Figure 4.18
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/data_flow_diagram.png}
+\caption{Data Flow Diagram of Kali-Nova}
+\figdescription{Figure \thefigure\ illustrates how information flows between the user interface, security tools, processing modules, analysis components, and output facilities.}
+\label{fig:data_flow_2}
+\end{figure}
+\section{Module-wise Methodology}
+\subsection{Network Scanning Module}
+
+The Network Scanning Module is used for authorised network discovery and port scanning. The user enters a target they are permitted to assess and chooses suitable scanning parameters. Kali-Nova then builds the command and runs it asynchronously, so the rest of the application stays responsive during the scan.
+
+While the scan runs, the module collects the output and checks it for discovered hosts, open ports, protocols and related services. These findings are then arranged for the network visualisation and port matrix, where users can see what the scan found without reading the raw output themselves. This is helpful when a scan returns many entries, because the important details are grouped in one place and can be checked again later in the session.
+
+\subsection{Web Security Assessment Module}
+
+The Web Security Assessment Module is where authorised web-security testing tools are used. It gathers data about web servers, exposed services and possible security concerns found during an assessment. Since this happens inside Kali-Nova, users can run supported checks and view the results alongside their other testing tasks.
+
+Its results go through the same central parsing and visualisation workflow as those of other tools. The findings can therefore be organised, displayed and reviewed together with information from the rest of the assessment, which makes comparison easier and gives a clearer picture of the target system. A weakness noticed on a web server, for instance, can be read next to the ports and services already discovered on the same target.
+
+\subsection{SQL Injection Assessment Module}
+
+The SQL Injection Assessment Module supports authorised SQL injection testing with SQLmap. The user supplies the required input and Kali-Nova converts those choices into tool parameters. The module runs the operation asynchronously and shows the output in real time, so progress and results can be followed as they appear.
+
+This module is meant for controlled testing of systems the user is authorised to assess. Because it is built into Kali-Nova, the testing process and its results stay inside the application, where they can be monitored and organised as part of the wider assessment session. The user remains responsible for choosing suitable options and for confirming any finding before treating it as a real weakness.
+
+\subsection{Authentication Testing Module}
+
+The Authentication Testing Module is used to examine authentication mechanisms when the user has permission to do so. Tools such as Hydra can be added to run controlled tests on supported services. Users can start a test and watch its progress without switching between separate windows.
+
+During a test, the module records the execution status and saves relevant results for later review. These details remain part of the assessment session, so the operation and its findings stay linked. This keeps the workflow organised and within the limits of an authorised assessment. Any account details involved should be handled carefully and shared only with people who are permitted to see them.
+
+\section{Session Management}
+
+Session Management keeps a record of the assessment work done in Kali-Nova. Depending on what a session produces, the record may include the target, operations performed, timestamps, discovered ports, services, vulnerabilities, risk information and diagnostic results. Keeping these together shows what was done and what was found.
+
+The history is useful when users revisit an assessment or compare different testing sessions. Setting old records beside current findings shows changes in services, vulnerabilities or risk. Session Management therefore preserves the context of each assessment and makes earlier work easier to review.
+\newpage
+% Figure 4.19
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/session_management.png}
+\caption{Session Management Module}
+\figdescription{Figure \thefigure\ illustrates the session management component, which retains assessment information so users can review it later.}
+\label{fig:session}
+\end{figure}
+\section{Report Generation}
+The report generation module arranges the collected assessment information in a clear, structured format. A generated report can include target details, scanning activities, discovered ports, services, vulnerabilities, risk levels, and remediation recommendations.
+
+% Figure 4.19
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/session_management.png}
+    \caption{Session Management Module}
+\figdescription{Figure \thefigure\ shows the session management component used to retain and review information from security assessment activities.}
+
+    \label{fig:session_2}
+\end{figure}
+
+\section{Report Generation}
+
+The report generation module organizes collected assessment information into a structured format. The generated report can contain target information, scanning activities, discovered ports, services, vulnerabilities, risk levels, and remediation recommendations.
+
+Automated reporting reduces the amount of manual documentation required after completing an assessment and provides a structured record for future reference.
+
+% Figure 4.20
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/report_generation.png}
+    \caption{Security Report Generation}
+\figdescription{Figure \thefigure\ shows how collected assessment information is organized into a structured security report.}
+
+    \label{fig:report}
+\end{figure}
+
+\section{User Interface Design}
+
+The user interface follows a high-contrast cybersecurity dashboard design. The interface is designed to provide important information without requiring the user to navigate through a large number of separate windows.
+
+The dashboard can contain:
+
+\begin{itemize}
+    \item Navigation panel.
+    \item Tool selection area.
+    \item Target input section.
+    \item Terminal output panel.
+    \item Port matrix.
+    \item Risk gauge.
+    \item Network radar.
+    \item Vulnerability panel.
+    \item AI diagnostic panel.
+    \item Session history.
+    \item Report controls.
+\end{itemize}
+
+% Figure 4.21
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/ui_layout.png}
+    \caption{Kali-Nova User Interface Layout}
+\figdescription{Figure \thefigure\ shows the layout of the Kali-Nova interface and the main areas used to control tools and view assessment results.}
+
+    \label{fig:ui_layout}
+\end{figure}
+
+\section{Functional Workflow}
+
+The functional workflow of the system is divided into several stages. During initialization, the application loads the graphical interface and required modules. The user then selects the desired security operation and enters the required parameters.
+
+After validation, the system generates and executes the command asynchronously. The resulting output is streamed to the interface and analyzed by the parsing engine. Extracted information is stored in the global state and passed to the risk and visualization components.
+
+The final results are presented to the user through the dashboard. If a vulnerability is identified, the system can provide CVSS-related information and remediation guidance through the diagnostic subsystem.
+
+\section{Algorithm for Tool Execution}
+
+The following algorithm describes the general execution process:
+
+\begin{verbatim}
+Algorithm: Security Tool Execution
+
+Input: Target, Tool, Parameters
+Output: Processed Security Results
+
+1. Start Kali-Nova
+2. Initialize AppState
+3. Select security tool
+4. Accept target and parameters
+5. Validate input
+6. Construct command
+7. Start asynchronous process
+8. Capture real-time output
+9. Display output in terminal panel
+10. Parse output using parsing engine
+11. Extract ports, services and events
+12. Update AppState
+13. Calculate threat-risk information
+14. Invoke ML Advisor if applicable
+15. Perform diagnostic analysis
+16. Update visualization
+17. Store session information
+18. Generate report
+19. Display final results
+20. End
+\end{verbatim}
+
+\section{Error Handling}
+
+Error handling is an important component of the proposed methodology. Errors may occur because of invalid user input, unavailable security tools, incorrect parameters, permission restrictions, network problems, or unexpected tool output.
+
+The system provides appropriate status information when an error occurs. Instead of terminating the complete application, the error is captured and displayed to the user while the remaining interface remains operational.
+
+Common error conditions include:
+
+\begin{itemize}
+    \item Invalid target input.
+    \item Missing command parameters.
+    \item Security tool not installed.
+    \item Permission-related errors.
+    \item Invalid tool configuration.
+    \item Process execution failure.
+    \item Unexpected output format.
+    \item Network connectivity failure.
+    \item Parsing failure.
+\end{itemize}
+
+\section{Security Considerations}
+
+Kali-Nova is designed for authorized cybersecurity assessment and educational security testing. The system provides access to powerful penetration-testing utilities, and therefore its operation should be restricted to systems and networks for which the user has explicit permission to perform testing.
+
+The application should validate inputs and avoid unintended command construction. Security-sensitive information should be handled carefully, and generated session reports should be protected from unauthorized access.
+
+The system also separates user-interface operations from external tool execution to improve reliability and control. Tool execution status is monitored so that unexpected failures can be detected and communicated to the user.
+
+\section{Performance Considerations}
+
+Performance is considered throughout the system architecture. Long-running security operations are executed asynchronously so that the graphical interface remains responsive. Real-time output streaming prevents the application from waiting for an entire command to finish before displaying information.
+
+The lightweight Machine Learning Scenario Advisor is designed for local inference with minimal computational overhead. The parsing engine processes output incrementally rather than repeatedly processing the entire output buffer.
+
+The visualization components are updated based on relevant events instead of unnecessarily refreshing the complete interface.
+
+\section{Testing Methodology}
+
+
+The proposed system is evaluated through functional and automated testing to verify its correctness, reliability, and overall performance. Individual modules are tested independently to ensure that each component performs its intended function correctly. This is followed by integration testing to examine the interaction and communication between different modules, including the graphical user interface, tool execution layer, parsing engine, risk assessment engine, and reporting components.
+
+Automated test cases are used to validate important functionalities, identify errors, and ensure consistent system behavior under different conditions. The testing process also verifies asynchronous command execution, real-time output processing, accurate extraction of port and service information, and proper updating of application states. Any errors identified during testing are analyzed and corrected to improve the stability, efficiency, and reliability of the Kali-Nova cybersecurity platform.
+
+
+The testing methodology includes:
+
+\begin{itemize}
+    \item Unit testing.
+    \item Integration testing.
+    \item Functional testing.
+    \item Interface testing.
+    \item Tool execution testing.
+    \item Parser testing.
+    \item Risk engine testing.
+    \item Machine learning inference testing.
+    \item Session management testing.
+    \item Report generation testing.
+    \item Error-handling testing.
+\end{itemize}
+
+The project was evaluated using 82 automated test suites covering major functional components of the system.
+
+% Figure 4.22
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/testing_workflow.png}
+    \caption{Testing Methodology}
+\figdescription{Figure \thefigure\ shows the testing approach used to evaluate the functional modules and integration of Kali-Nova.}
+
+    \label{fig:testing}
+\end{figure}
+
+\section{Test Case Design}
+Test cases are prepared to check that each functional part of Kali-Nova works as intended and meets its specified requirements. Each case describes the input or condition being tested, the steps followed during execution, the result that is expected, and the result observed in the application. This consistent format makes it easier to carry out testing methodically, review outcomes, and identify differences between expected and actual behavior.
+The test cases cover key areas of the platform, including command execution, output parsing, port detection, risk assessment, dashboard visualization, session management, and report generation. They also help verify that information flows correctly between modules, from the moment an operation is started through the processing and presentation of its results. Both normal usage and situations involving invalid or unexpected input are considered so that the system can be assessed under a range of conditions.
+During testing, the observed behavior is compared with the expected result for each case. Any mismatch, error, or unexpected response is examined to understand where it occurred and how it affects the overall workflow. Testing with both valid and invalid inputs helps reveal functional issues and check whether the application responds appropriately in different situations. The results also help confirm that individual modules interact as intended and that the information presented by Kali-Nova is consistent with the operations performed. Issues identified through this process are corrected where necessary, helping improve the platform’s functionality, stability, and reliability.
+
+\begin{table}[H]
+\centering
+\caption{Sample Functional Test Cases}
+\begin{tabular}{|c|p{3cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{TC ID} & \textbf{Module} & \textbf{Test Condition} & \textbf{Expected Result} \\ \hline
+TC01 & Application & Launch application & Dashboard should open successfully \\ \hline
+TC02 & Input Validation & Enter valid target & Target should be accepted \\ \hline
+TC03 & Tool Execution & Start authorized scan & Tool should execute asynchronously \\ \hline
+TC04 & Parser & Provide scan output & Ports and services should be detected \\ \hline
+TC05 & Risk Engine & Detect security finding & Risk value should be updated \\ \hline
+TC06 & ML Advisor & Provide valid features & Scenario prediction should be generated \\ \hline
+TC07 & Session & Save assessment & Session information should be stored \\ \hline
+TC08 & Reporting & Generate report & Report should contain assessment results \\ \hline
+\end{tabular}
+\tabledescription{Table \thetable\ shows representative functional test cases, their modules, test conditions, and expected outcomes.}
+
+\end{table}
+
+\section{Expected Advantages of the Proposed Methodology}
+
+The proposed methodology brings security assessment activities together in one desktop-based platform. By combining established penetration-testing tools with automated output analysis, risk assessment, machine learning assistance, AI-based diagnostics and graphical visualization, Kali-Nova is meant to make assessment workflows more organized and easier to follow. Its centralized interface can cut down on the need to switch between tools and manually put results together. Features like real-time output and session history can also help users keep an eye on work and look back at previous findings.
+
+The accuracy of automated risk assessment and machine learning assistance depends on the quality of the rules, features and training data the system uses. For this reason, automated results should be reviewed in context and should not be treated as final conclusions. In the same way, AI-assisted diagnostic results are meant to offer supporting information, such as explanations of findings or possible remediation guidance. They are not a replacement for analysis by a qualified security professional.
+
+Kali-Nova is meant for authorized security testing, including laboratory and assessment activities. Users should only assess systems they have permission to test. The platform should not be used to test or access systems without that authorization. Following this principle helps make sure the system's capabilities are used responsibly and within the approved scope of an assessment.
+
+\section{Summary}
+
+The proposed methodology presents a structured approach to bringing penetration-testing tools, automated analysis, machine learning assistance, AI-based diagnostics, threat-risk assessment, vulnerability analysis and graphical visualization together in a single desktop-based cybersecurity platform.Kali-Nova is written in Python and PyQt6, and it has an interface for performing authorised security assessments. The aim is to simplify the management of assessment activities and the review of results by combining these functionalities in a single application.
+
+A key part of the design is the execution architecture. It lets security operations run independently of the graphical interface, so lengthy tasks do not stop users from interacting with the application. While a tool is running, users can watch its progress and view output as it becomes available. This supports a responsive workflow and gives users timely access to information generated during an assessment.
+
+The Global State Engine keeps information about the security assessment in a centralized location. This information can include target details, commands that have been executed, discovered ports and services, identified vulnerabilities and the current execution status. The Event and Port Parsing Engine continuously reviews output from integrated security tools and pulls out useful details, such as open ports, detected services, events, warnings and other relevant security indicators. Organizing these results in a structured form makes them easier for other parts of Kali-Nova to use and present.
+
+The Dynamic Threat Risk Engine evaluates the information collected during an assessment and gives an overall view of potential security risks. The Machine Learning Scenario Advisor offers scenario-based assistance through local inference, helping users explore relevant assessment situations. The AI Copilot Diagnostic Subsystem supports the interpretation of vulnerability findings by relating them to information and providing remediation guidance for consideration. In addition, CVSS-based analysis gives users a way to understand and prioritize vulnerability severity. Together, these components support an organized process for reviewing findings, assessing their significance and deciding which issues may need attention.
+\section{Installation, Configuration, and User Guide}
+\label{ch:userguide}
+
+This section provides a practical guide for preparing the environment, launching Kali-Nova, carrying out an authorized assessment, reviewing the collected information, and saving the results. It complements the design and implementation discussion by describing the workflow from the perspective of a user. Exact commands and available controls may vary according to the installed version of the application and the operating system.
+
+\subsection{Purpose of the User Guide}
+
+The purpose of this guide is to provide a repeatable sequence for using Kali-Nova. A repeatable workflow helps users understand which inputs are required, what happens after an operation is started, where results are displayed, and how assessment information can be preserved. It also reduces the chance of accidentally starting an unsuitable operation or losing useful output.
+
+Kali-Nova is intended for authorized security assessment, laboratory exercises, and educational use. Before testing a system, the user should confirm that the target is owned by them or that explicit permission has been granted. Testing should remain within the agreed scope, including the permitted addresses, services, test duration, and types of activity.
+
+\subsection{Preparing the Environment}
+
+The application requires a compatible Python environment, PyQt6, and the external security utilities that are enabled in the application. The exact dependency versions should be taken from the project's dependency list or installation notes when available. Using a virtual environment is recommended because it isolates application dependencies from other Python projects.
+
+A general preparation sequence is as follows:
+
+\begin{enumerate}
+    \item Install and update a supported Linux environment.
+    \item Install a compatible Python interpreter.
+    \item Create and activate a project-specific virtual environment.
+    \item Install the Python packages required by the application.
+    \item Install only the security utilities that are required for the intended assessment.
+    \item Confirm that each required utility can be located by the application.
+    \item Launch the application and verify that the main interface opens.
+    \item Perform an initial test against a local laboratory target or another explicitly authorized system.
+\end{enumerate}
+
+The preparation sequence should be documented for the environment in which the project is evaluated. Recording the operating system version, Python version, dependency versions, and available security utilities makes it easier to reproduce the same setup later.
+
+\subsection{Launching the Application}
+
+After the dependencies are prepared, the user can launch Kali-Nova using the project's configured entry point. The application should initialize the graphical interface and load its principal components. If the interface does not appear, the user should first inspect the terminal output for missing dependencies, import errors, or unavailable external tools.
+
+During initialization, the application should establish the state required by the dashboard, create the interface components, and prepare the tool-execution mechanisms. A successful launch should allow the user to navigate to the available assessment functions without unexpected termination.
+
+\subsubsection{Initial Checks}
+
+Before starting an assessment, the user should confirm the following items:
+
+\begin{itemize}
+    \item The application opens without a fatal error.
+    \item The dashboard controls are visible and respond to user interaction.
+    \item Required external tools are installed and accessible.
+    \item The target is within the authorized scope.
+    \item The user has selected the intended operation.
+    \item The input values have been checked for spelling and formatting.
+    \item The environment has sufficient resources for the planned operation.
+\end{itemize}
+
+These checks are simple, but they can prevent common problems such as failed command execution, incorrect target selection, and incomplete results.
+
+
+\subsubsection{Conducting an Authorized Assessment}
+The risk engine provides a simplified assessment based on the indicators collected by Kali-Nova and the rules configured for the analysis. This overview can help users organize findings and decide which items may need closer review. However, a calculated risk value should be treated as an aid to prioritization, not as proof that a weakness can be exploited or that it will cause a particular business impact. The result depends on the information available to the system and on the assumptions used in the calculation.
+Before making a decision based on a risk assessment, users should examine the evidence behind it, review the assumptions applied by the risk engine, and consider any relevant severity information. They should also take the assessment’s scope and environment into account. A result that appears significant may need additional investigation, while a lower score does not necessarily mean that a finding can be ignored. Careful review helps ensure that conclusions are based on the available evidence rather than on a score alone.
+\subsubsection{Reviewing AI-Assisted Guidance}
+The Machine Learning Scenario Advisor and AI Copilot Diagnostic Subsystem are intended to provide supporting information during an assessment. They can help users explore a scenario, interpret a technical finding, or consider possible remediation steps. Their output should be treated as guidance for review, rather than as a final or independently verified conclusion.
+Users should compare AI-assisted results with the original tool output and other reliable evidence before relying on them. Recommendations may be incomplete, may reflect assumptions that do not match the target environment, or may not account for all operational requirements. Before applying any suggested remediation to a production system, users should verify that it is appropriate, understand its potential effects, and follow the relevant change-management or approval process.
+\subsection{Saving Sessions and Reports}
+A session record helps preserve the history and context of an assessment. It may include the selected target, the operations performed, execution status, and findings collected by the application. Keeping this information together makes it easier to revisit the work later, understand how a result was obtained, and compare findings with those from another assessment session.
+Reports offer a convenient way to present assessment results to authorized stakeholders. Before saving or distributing a report, users should review its contents and check whether it includes sensitive information that should not be shared more widely. This may include internal addresses, hostnames, usernames, service banners, or other details that could expose information about the assessed environment. Users should share reports only through approved channels and with recipients who are authorized to receive them.
+Reports should also make a clear distinction between direct observations and the interpretations drawn from them. For example, a report can state that a scanner identified a particular port and service as an observed result, then explain separately why that finding may warrant further review. This approach makes the report easier to understand, shows which statements are supported by tool output, and reduces the chance that an unverified interpretation will be presented as a confirmed vulnerability.
+\subsection{Responsible Use and Scope Control}
+Penetration-testing tools can affect the systems they examine, so assessments should be carried out carefully and only with appropriate permission. Users should confirm the authorisation and agreed scope before testing, follow any applicable rate or time restrictions, and avoid directing tools at systems that are not included in the approved assessment. When developing, demonstrating, or learning about the platform, isolated laboratory systems or intentionally vulnerable training environments are preferable where practical.
+If a user discovers that a target falls outside the agreed scope, the assessment should stop rather than continue against that system. Testing should also be paused if an operation causes unexpected disruption or behaves in a way that could affect the environment. Findings should be shared only with authorised recipients, using appropriate channels. Collected data should be protected and retained only for as long as required by the project or assessment agreement.
+
+\subsection{User Workflow Summary}
+
+The complete user workflow can be summarised as follows:
+
+\begin{enumerate}
+    \item Confirm written authorisation and the assessment scope.
+    \item Start Kali-Nova and check that required components are available.
+    \item Select the appropriate tool for the authorised objective.
+    \item Enter and validate the target and operation parameters.
+    \item Start the operation and monitor the output.
+    \item Review parsed ports, services, events, and warnings.
+    \item Examine risk indicators and diagnostic recommendations.
+    \item Verify important findings against the original evidence.
+    \item Save session details or generate a report.
+    \item Close the assessment and protect any collected information.
+\end{enumerate}
+
+This workflow provides a consistent way to use the platform while maintaining a focus on accuracy, safety, and responsible security testing.
+
+\chapter{Results}
+
+Kali-Nova was built to bring authorised penetration testing and vulnerability assessment into one desktop control centre for Linux. Because the security tools are gathered into a single graphical interface, users do not have to type every command by hand or read through long outputs one at a time. The application is written in Python and PyQt6 and runs commands asynchronously, so long tasks do not freeze the screen.
+
+Several parts of the system support the stages of a test: the user interface, tool integration and asynchronous command execution. Users can start a job and watch it while continuing to use the application. Kali-Nova keeps a record of the current findings, and the event and port parsing engine extracts details from tool output. The threat risk engine, machine learning advisor, AI copilot and CVSS analysis help users interpret findings, while network views, saved sessions and reports help them organise results and return to them later. Together, these parts take a job from running a tool, to processing its results, to displaying them.
+
+The results show how an organised workspace can support authorised testing. Instead of moving between many terminal windows, users have one place to start, watch and review tasks. The output of a running job is shown in real time, and the parsing engine extracts data while it streams. Users can follow the tool's progress while the same results are shared with the analysis and display components.
+
+Kali-Nova was checked through manual and automated testing of its main parts, including 82 automated test suites. The tests covered start-up, user input, command execution, output reading, port detection, state handling, risk checking, machine learning, session storage and report generation. They help show how each part performs and whether the application works as a whole.
+
+The testing suggests that combining security tools with automatic processing and graphical views can reduce the fragmentation of command-line work. Kali-Nova adds machine learning and AI-based diagnostics while keeping the core functions of the established tools.
+
+Overall, it provides one application in which to run tests, watch tools at work, keep findings and review results.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/main_dashboard.png}
+    \caption{Kali-Nova Main Dashboard}
+\figdescription{Figure \thefigure\ shows the main dashboard used to access the application's security tools, monitor activity, and view assessment information.}
+
+    \label{fig:results_dashboard}
+\end{figure}
+
+\section{Dataset}
+
+Unlike conventional machine learning projects that depend primarily on a large labeled dataset, Kali-Nova uses security assessment information generated during authorized testing activities as its primary operational data.
+
+The system processes information generated by integrated cybersecurity tools and converts unstructured terminal output into structured information. For example, network scanning output may contain information about IP addresses, port numbers, protocols, service names, and port states. The Event and Port Parsing Engine extracts these values and stores them in a structured application state.
+
+The data processed by Kali-Nova can therefore be broadly classified into network information, service information, vulnerability information, tool execution information, risk information, and machine learning features. These categories provide the inputs required by different components of the system.
+
+\subsection{Network Information}
+
+Network information represents the basic information obtained during network discovery and scanning operations. This may include target addresses, discovered hosts, open ports, protocols, and available services.
+
+Network information is important because exposed ports and services form a significant part of the observable attack surface of a system.
+
+\subsection{Port and Service Information}
+
+Port and service information is extracted primarily from network-scanning outputs. The parser identifies relevant patterns and extracts values such as port number, protocol, state, and service name.
+
+For example, a structured port record may contain:
+
+\begin{itemize}
+    \item Port number.
+    \item Network protocol.
+    \item Port state.
+    \item Service name.
+    \item Associated target.
+    \item Risk-related information.
+\end{itemize}
+
+This structured representation allows the same information to be displayed in different parts of the application without requiring the user to manually interpret the original terminal output.
+
+\begin{table}[H]
+\centering
+\caption{Example Security Assessment Data Fields}
+\begin{tabular}{|p{4cm}|p{7cm}|}
+\hline
+\textbf{Data Field} & \textbf{Description} \\ \hline
+Target & Authorized system or network being assessed \\ \hline
+IP Address & Address associated with the discovered host \\ \hline
+Port & Network port identified during scanning \\ \hline
+Protocol & Protocol associated with the port \\ \hline
+State & Current state of the port \\ \hline
+Service & Service associated with the discovered port \\ \hline
+Vulnerability & Identified security issue, when applicable \\ \hline
+Severity & Severity information associated with the finding \\ \hline
+Risk Value & Calculated security-risk indicator \\ \hline
+Timestamp & Time associated with the security event \\ \hline
+\end{tabular}
+\tabledescription{Table \thetable\ shows examples of the assessment fields maintained by the system, including port state, service, vulnerability, severity, risk value, and timestamp.}
+
+\end{table}
+
+\subsection{Security Tool Output}
+
+Security-tool output forms an important source of information for the proposed system. Tools integrated into Kali-Nova produce textual output containing different types of security information. Since each tool may use a different output format, the parsing engine is designed to identify relevant patterns and convert them into structured events.
+
+The processed output can contain information related to discovered ports, services, scan progress, warnings, errors, and security findings. The output is displayed to the user in real time while relevant information is extracted automatically.
+
+\subsection{Machine Learning Data}
+
+The Machine Learning Scenario Advisor uses selected security-related features to perform lightweight scenario-based inference. Rather than requiring a large external runtime, the implementation is designed to perform local inference using a lightweight model.
+
+The model receives a set of input features and produces output values representing the probability of predefined scenarios. Softmax is used to convert the model output into a probability distribution.
+
+\begin{equation}
+P(y_i)=\frac{e^{z_i}}{\sum_{j=1}^{n}e^{z_j}}
+\end{equation}
+
+where $z_i$ represents the output associated with class $i$, and $P(y_i)$ represents the corresponding probability.
+
+The highest-probability scenario can be presented to the user as supporting information during the security assessment.
+
+\subsection{Vulnerability Information}
+
+Vulnerability information is collected from the results of security assessment operations. The information may include the identified issue, affected service, severity, potential impact, and available remediation information.
+
+The vulnerability information is passed to the diagnostic and risk-analysis components. Where applicable, CVSS v3.1 information is used to provide standardized severity context.
+
+\section{Experimental Setup}
+
+The experimental setup describes the hardware, software, development environment, security tools, and configuration used to implement and evaluate Kali-Nova. The system was designed as a desktop application for Linux-based cybersecurity assessment environments.
+
+\subsection{Hardware Requirements}
+
+The application can be executed on a modern computer capable of running Python, PyQt6, and the required cybersecurity tools. The following hardware configuration represents the general environment used for development and testing.
+
+\begin{table}[H]
+\centering
+\caption{Hardware Requirements}
+\begin{tabular}{|p{5cm}|p{6cm}|}
+\hline
+\textbf{Component} & \textbf{Requirement} \\ \hline
+Processor & Modern multi-core processor \\ \hline
+RAM & Sufficient memory for Python and security tools \\ \hline
+Storage & Adequate storage for application and test results \\ \hline
+Display & Standard desktop display \\ \hline
+Network & Network connectivity for authorized testing \\ \hline
+\end{tabular}
+\tabledescription{Table \thetable\ shows the hardware components considered for running the Kali-Nova application and its security-testing environment.}
+
+\end{table}
+
+\subsection{Software Requirements}
+
+The software environment consists of Python, PyQt6, the required cybersecurity utilities, and supporting libraries.
+
+\begin{table}[H]
+\centering
+\caption{Software Environment}
+\begin{tabular}{|p{5cm}|p{6cm}|}
+\hline
+\textbf{Software} & \textbf{Purpose} \\ \hline
+Python & Core application development \\ \hline
+PyQt6 & Graphical user interface development \\ \hline
+Kali Linux / Linux Environment & Security testing environment \\ \hline
+Nmap & Network discovery and port scanning \\ \hline
+Nikto & Web server assessment \\ \hline
+SQLmap & Authorized SQL injection assessment \\ \hline
+Hydra & Authorized authentication testing \\ \hline
+Git & Source-code and version management \\ \hline
+\end{tabular}
+\tabledescription{Table \thetable\ shows the software tools and development environment used by Kali-Nova and indicates their roles in the project.}
+
+\end{table}
+
+\subsection{Development Environment}
+
+The application was developed using Python because of its extensive support for desktop application development, process management, regular expressions, data processing, and machine learning integration. PyQt6 was selected for developing the graphical user interface because it provides a flexible framework for creating desktop applications.
+
+\subsection{Security Testing Environment}
+
+Testing was performed using authorized environments intended for cybersecurity assessment. The use of controlled environments ensures that penetration-testing operations do not affect systems for which permission has not been obtained.
+
+The security-testing workflow consists of target selection, network discovery, port scanning, service identification, vulnerability assessment, risk analysis, and result documentation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/experimental_setup.png}
+    \caption{Experimental Setup of Kali-Nova}
+\figdescription{Figure \thefigure\ shows the experimental environment used to run and evaluate the Kali-Nova application.}
+
+    \label{fig:experimental_setup}
+\end{figure}
+
+\section{Results and Discussions}
+
+The implementation and testing of Kali-Nova produced results across several functional areas. The following subsections discuss the results obtained from the major components of the system.
+
+\subsection{Application Initialization}
+
+The application initialization process loads the graphical interface and required system components. During startup, the application initializes the Global State Engine, interface components, tool configuration, and visualization components.
+
+The successful initialization of these components allows the user to access the main dashboard and begin a security assessment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/application_start.png}
+    \caption{Application Initialization}
+\figdescription{Figure \thefigure\ shows the application startup stage in which the interface and required components are initialized.}
+
+    \label{fig:application_start}
+\end{figure}
+
+\subsection{Dashboard Result}
+
+The final dashboard provides a centralized view of the security assessment. It contains the major components required for monitoring and analysis.
+
+The dashboard can display:
+
+\begin{itemize}
+    \item Target information.
+    \item Security-tool selection.
+    \item Command execution controls.
+    \item Real-time terminal output.
+    \item Network port information.
+    \item Risk indicators.
+    \item Radar visualization.
+    \item Vulnerability information.
+    \item AI diagnostic information.
+    \item Session information.
+\end{itemize}
+
+The centralized design reduces the need to switch between different applications during an assessment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/dashboard_result.png}
+    \caption{Final Kali-Nova Dashboard}
+\figdescription{Figure \thefigure\ shows the final dashboard view used to monitor security assessment information in the completed application.}
+
+    \label{fig:dashboard_result}
+\end{figure}
+
+\subsection{Security Tool Execution}
+
+The tool execution module successfully provides a graphical mechanism for initiating authorized security operations. The user can select the required tool and provide the necessary parameters through the interface.
+
+The system generates the corresponding command and executes it asynchronously. The output is captured and displayed in the terminal area.
+
+This approach provides the advantages of traditional security utilities while reducing the complexity associated with manually constructing commands.
+
+\subsection{Real-Time Terminal Streaming}
+
+Real-time terminal streaming is one of the important results of the implementation. Instead of waiting for a complete scan to finish, the application displays the output as it is generated.
+
+This allows users to observe the current state of the operation and identify important information during execution. It also enables the parsing engine to process the output incrementally.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/terminal_streaming.png}
+    \caption{Real-Time Terminal Output}
+\figdescription{Figure \thefigure\ shows the terminal panel displaying output from a running security tool as execution progresses.}
+
+    \label{fig:terminal_streaming}
+\end{figure}
+
+\subsection{Port Parsing Result}
+
+The Event and Port Parsing Engine successfully processes security-tool output and extracts port-related information.
+
+The parsing workflow consists of:
+
+\begin{enumerate}
+    \item Receive tool output.
+    \item Identify relevant output lines.
+    \item Apply regular-expression patterns.
+    \item Extract port and service information.
+    \item Generate structured events.
+    \item Update the application state.
+    \item Refresh the visualization components.
+\end{enumerate}
+
+This process reduces the manual effort required to locate useful information in large terminal outputs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/port_parsing.png}
+    \caption{Port and Event Parsing Result}
+\figdescription{Figure \thefigure\ shows the information extracted by the parsing engine from security-tool output, including detected ports or events.}
+
+    \label{fig:port_parsing}
+\end{figure}
+
+\subsection{Network Port Matrix}
+
+The real-time network port matrix provides a structured representation of discovered network information. It allows users to observe port numbers, protocols, states, and services in a centralized view.
+
+The matrix is updated whenever the parser detects new port information. This provides a more organized representation than raw terminal output.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Kali-Nova-Figures-Folder/port_matrix.png}
+    \caption{Real-Time Network Port Matrix}
+\figdescription{Figure \thefigure\ shows the port matrix used to display discovered ports, protocols, services, states, and related risk information.}
+
+    \label{fig:results_port_matrix}
+\end{figure}
+
+\subsection{Dynamic Threat Risk Result}
+
+The Dynamic Threat Risk Engine processes available security indicators and generates a risk representation. The engine can consider information related to exposed ports, services, vulnerabilities, and severity indicators.
+
+The calculated risk information is displayed through a visual risk indicator. This provides users with a quick understanding of the current security condition.
+
+The risk assessment is intended to support prioritization and does not replace detailed security analysis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{Kali-Nova-Figures-Folder/risk_gauge.png}
+    \caption{Dynamic Threat Risk Gauge}
+\figdescription{Figure \thefigure\ shows the dashboard gauge used to present the calculated threat-risk level in a compact visual form.}
+
+    \label{fig:results_risk_gauge}
+\end{figure}
+
+\subsection{Machine Learning Scenario Advisor}
+
+The Machine Learning Scenario Advisor provides lightweight scenario-based assistance. The advisor receives selected security-related features and performs local inference.
+
+The output is converted into a probability distribution using the Softmax function. The resulting scenario information can be displayed within the dashboard.
+
+The implementation demonstrates that machine learning assistance can be incorporated into the cybersecurity workflow without requiring a large external runtime.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/ml_advisor.png}
+    \caption{Machine Learning Scenario Advisor}
+\figdescription{Figure \thefigure\ shows the Machine Learning Scenario Advisor, which uses available assessment information to provide lightweight scenario-based assistance.}
+
+    \label{fig:ml_result}
+\end{figure}
+
+\subsection{AI Copilot Diagnostic Result}
+
+The AI Copilot Diagnostic Subsystem provides assistance in interpreting security findings. It can use information related to the identified vulnerability and associated severity indicators to provide diagnostic information and remediation guidance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/ai_copilot_result.png}
+    \caption{AI Copilot Diagnostic Interface}
+\figdescription{Figure \thefigure\ shows the interface used to display AI-assisted diagnostic information about identified security findings.}
+
+    \label{fig:ai_result}
+\end{figure}
+
+\subsection{CVSS-Based Analysis}
+
+The system incorporates CVSS-based vulnerability analysis to provide standardized severity information. CVSS allows security findings to be evaluated using standardized metrics.
+
+The vulnerability information can be presented together with the corresponding severity information, allowing users to understand the relative importance of individual findings.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/cvss_result.png}
+    \caption{CVSS-Based Vulnerability Analysis}
+\figdescription{Figure \thefigure\ shows the vulnerability analysis view in which CVSS-related severity information is shown to support prioritization.}
+
+    \label{fig:cvss_result}
+\end{figure}
+
+\subsection{Radar Visualization}
+
+
+The radar visualization provides a graphical representation of network discovery and security activity within the Kali-Nova dashboard. It presents network-related information in a circular layout, helping users observe discovered hosts, network activity, and relevant security indicators in an intuitive manner. The animated radar sweep creates a dynamic visual effect that represents the ongoing monitoring process and makes the dashboard more interactive and informative.
+
+The radar component enhances the user experience by presenting network information visually rather than relying entirely on textual command-line output. It helps users obtain a quick overview of network discovery activities and identify relevant information during security assessments. The animation and visual indicators also improve the clarity and appearance of the dashboard, making complex security information easier to understand.
+
+However, the radar component is primarily intended for visualization and does not independently perform network scanning or threat detection. It complements the detailed port and service information displayed elsewhere in the dashboard. By combining radar visualization with structured scan results, risk indicators, and status information, Kali-Nova provides a more comprehensive and user-friendly representation of cybersecurity assessment activities.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/radar_result.png}
+    \caption{Radar-Based Network Visualization}
+\figdescription{Figure \thefigure\ shows the radar-style visualization used to provide a graphical view of network discovery and activity.}
+
+    \label{fig:results_radar}
+\end{figure}
+
+\subsection{Session Management Result}
+
+
+The session management module maintains and organizes information related to security assessment activities performed within the Kali-Nova platform. It stores relevant details such as target information, executed commands, scan results, discovered ports and services, identified vulnerabilities, and associated risk information. This helps ensure that important security findings are recorded systematically and remain available for future reference.
+
+Maintaining a structured session history allows users to review previous assessments and compare results across different testing sessions. By examining historical records, users can identify changes in network configurations, newly discovered services, and potential security issues that may require further investigation. 
+
+Furthermore, the session management module improves the organization and traceability of security activities by keeping assessment-related information accessible in a consistent format. Overall, this module helps improve the usability, continuity, and efficiency of security assessments by enabling users to manage and review their previous activities within a single application.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/session_result.png}
+    \caption{Session Management}
+\figdescription{Figure \thefigure\ shows the interface for reviewing and managing saved security assessment sessions.}
+
+    \label{fig:session_result}
+\end{figure}
+
+\subsection{Report Generation Result}
+
+
+The report generation module organizes the security information collected during an assessment into a structured and easy-to-understand report. It gathers relevant data from the application state and session history, including target details, executed security operations, discovered ports and services, identified vulnerabilities, associated risk levels, and recommended remediation measures. The collected information is arranged systematically to provide a clear overview of the security assessment and its findings.
+
+The generated report helps users understand the security condition of the assessed target and identify issues that require further investigation or corrective action. By presenting technical findings in a readable format, the module makes the assessment results easier to review, analyze, and share for documentation purposes. It also helps users prioritize security issues based on their potential impact and the severity of the identified risks.
+
+Furthermore, the report generation functionality reduces the need for manual documentation, saving time and minimizing the possibility of missing important security findings.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/report_result.png}
+    \caption{Security Assessment Report}
+\figdescription{Figure \thefigure\ shows an example of the structured report generated from collected security assessment results.}
+
+    \label{fig:report_result}
+\end{figure}
+
+\subsection{Testing Results}
+
+The developed Kali-Nova system was evaluated using functional and automated testing to verify its correctness, reliability, and overall performance. 
+\begin{table}[H]
+\centering
+\caption{Testing Areas of Kali-Nova}
+\begin{tabular}{|p{5cm}|p{6cm}|}
+\hline
+\textbf{Testing Area} & \textbf{Purpose} \\ \hline
+Application Testing & Verify application initialization and operation \\ \hline
+UI Testing & Verify graphical interface components \\ \hline
+Tool Execution Testing & Verify security-tool execution \\ \hline
+Output Testing & Verify real-time terminal streaming \\ \hline
+Parser Testing & Verify port and event extraction \\ \hline
+State Testing & Verify centralized state management \\ \hline
+Risk Testing & Verify risk calculation and display \\ \hline
+ML Testing & Verify scenario inference \\ \hline
+AI Testing & Verify diagnostic functionality \\ \hline
+Session Testing & Verify assessment history \\ \hline
+Reporting Testing & Verify report generation \\ \hline
+Error Testing & Verify handling of invalid conditions \\ \hline
+\end{tabular}
+\tabledescription{Table \thetable\ shows the main areas covered during testing, including execution, parsing, state management, risk analysis, AI/ML functions, sessions, reporting, and error handling.}
+
+\end{table}
+
+\subsection{Functional Test Results}
+
+Functional testing was performed to determine whether each major feature operated according to the intended requirements.
+
+\begin{table}[H]
+\centering
+\caption{Sample Functional Test Results}
+\begin{tabular}{|c|p{5cm}|c|}
+\hline
+\textbf{Test ID} & \textbf{Function Tested} & \textbf{Result} \\ \hline
+TC01 & Application initialization & Passed \\ \hline
+TC02 & User input validation & Passed \\ \hline
+TC03 & Security-tool command generation & Passed \\ \hline
+TC04 & Asynchronous tool execution & Passed \\ \hline
+TC05 & Real-time output streaming & Passed \\ \hline
+TC06 & Port detection and parsing & Passed \\ \hline
+TC07 & Service information extraction & Passed \\ \hline
+TC08 & Global state update & Passed \\ \hline
+TC09 & Threat-risk assessment & Passed \\ \hline
+TC10 & ML scenario inference & Passed \\ \hline
+TC11 & Session management & Passed \\ \hline
+TC12 & Report generation & Passed \\ \hline
+\end{tabular}
+\tabledescription{Table \thetable\ shows sample functional test cases and indicates whether the corresponding operations passed testing.}
+
+\end{table}
+
+\subsection{Integration Testing}
+Integration testing was carried out to check that the main components of Kali-Nova communicate and work together as expected. The goal was to confirm that information produced by one module could be passed to the next without being lost or incorrectly processed. It also helped verify that the connected components maintained a consistent flow of information across the application.
+For example, when a network scan begins, output from the cybersecurity tool is sent continuously to the Event and Port Parsing Engine. The parser examines the incoming output and extracts relevant details, such as port numbers, protocols, service names, and port states. It then updates the application state through AppState. The Dynamic Threat Risk Engine can use this updated information to assess potential security risks, while the visualization components use the processed results to display discovered ports, services, risk indicators, and other relevant details on the dashboard.
+Integration testing also covered how session management, machine learning inference, the AI Copilot Diagnostic Subsystem, and report generation work with the information collected during an assessment. These checks helped confirm that security data could be stored, analyzed, visualized, and included in reports as intended. Where testing revealed communication errors or inconsistent results, those issues could be addressed to improve the reliability of the application.
+Together, these tests examined the end-to-end flow of information in Kali-Nova—from running a cybersecurity tool through parsing its output, assessing potential risks, presenting findings, and generating reports. The results highlight how important coordination between individual modules is to the overall functionality of the system.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Kali-Nova-Figures-Folder/integration_testing.png}
+    \caption{Integration Testing Workflow}
+\figdescription{Figure \thefigure\ shows the integration testing sequence used to verify communication between the major system components.}
+
+    \label{fig:integration_testing}
+\end{figure}
+
+\subsection{Error Handling Results}
+
+The application was evaluated under different error conditions, including invalid input, missing tools, incorrect parameters, and unexpected command execution conditions.
+
+The error-handling mechanism provides feedback to the user when an operation cannot be completed. The application remains available for further operations rather than unnecessarily terminating the entire interface.
+
+Effective error handling is particularly important for cybersecurity applications because external security tools may generate errors due to network conditions, missing permissions, invalid parameters, or unavailable services.
+
+\subsection{Performance Discussion}
+
+The asynchronous execution architecture provides a responsive graphical interface while security operations are running. Long-running operations do not block the primary application thread, allowing users to continue monitoring the application.
+
+The real-time output mechanism also improves the usability of the system because users can observe tool output as it is generated. The parsing engine can process relevant information during execution rather than waiting for the entire scan to finish.
+
+The Machine Learning Scenario Advisor is designed as a lightweight component for local inference. This reduces the dependency on large external runtime environments and allows the system to provide scenario-based assistance within the desktop application.
+
+\subsection{Comparison with Existing Approach}
+
+The results can be compared with the traditional fragmented command-line approach.
+
+\begin{table}[H]
+\centering
+\caption{Comparison Between Existing and Proposed System}
+\begin{tabular}{|p{5cm}|p{5cm}|}
+\hline
+\textbf{Existing Approach} & \textbf{Kali-Nova} \\ \hline
+Independent CLI tools & Centralized tool integration \\ \hline
+Manual command construction & Guided command generation \\ \hline
+Separate terminal windows & Centralized terminal monitoring \\ \hline
+Manual output interpretation & Automated output parsing \\ \hline
+Limited state management & Global application state \\ \hline
+Text-based results & Graphical visualization \\ \hline
+Separate risk assessment & Integrated threat-risk engine \\ \hline
+Limited ML assistance & ML Scenario Advisor \\ \hline
+Manual vulnerability interpretation & AI-assisted diagnostics \\ \hline
+Manual session documentation & Session management \\ \hline
+Manual reporting & Integrated report generation \\ \hline
+\end{tabular}
+\tabledescription{Table \thetable\ compares the traditional approach with Kali-Nova across tool integration, result presentation, risk assessment, assistance, session handling, and reporting.}
+
+\end{table}
+
+\subsection{Discussion of Major Findings}
+
+The major finding from the implementation is that the integration of multiple cybersecurity functions into a single application can provide a more structured security assessment workflow. Traditional tools remain useful because they provide specialized capabilities, but managing multiple tools independently can increase the complexity of the assessment process.
+
+Kali-Nova addresses this issue by providing a common execution and monitoring layer. The user can initiate security operations through the graphical interface, observe the generated output, and view processed security information without manually transferring information between applications.
+
+The automated parsing mechanism is particularly useful because security-tool outputs can contain large amounts of textual information. Extracting relevant ports, services, and events automatically provides structured information for the remaining components.
+
+The risk engine further processes the collected information and provides a simplified representation of the current security condition. The visualization components then present this information in a form that can be understood more quickly than raw terminal output.
+
+The machine learning and AI components provide an additional layer of assistance. The Machine Learning Scenario Advisor provides scenario-based inference, while the AI Copilot Diagnostic Subsystem supports interpretation and remediation. These components are designed to assist the user rather than replace manual security validation.
+
+\subsection{Overall Result Analysis}
+
+The overall results demonstrate the successful implementation of the proposed Kali-Nova architecture. The major modules were integrated into a single desktop application and tested individually and collectively.
+
+The system successfully provides:
+
+\begin{itemize}
+    \item Centralized penetration-testing operations.
+    \item Graphical interaction with security tools.
+    \item Asynchronous command execution.
+    \item Real-time terminal output.
+    \item Automated port and event parsing.
+    \item Centralized state management.
+    \item Dynamic threat-risk visualization.
+    \item Machine learning-based scenario assistance.
+    \item AI-assisted vulnerability diagnostics.
+    \item CVSS-based vulnerability analysis.
+    \item Network visualization.
+    \item Session management.
+    \item Security report generation.
+\end{itemize}
+
+The evaluation of 82 automated test suites provides evidence that the major functional components were systematically tested. The successful interaction between the modules demonstrates that the proposed architecture can support a unified cybersecurity assessment workflow.
+
+
+\subsection{Summary of Results}
+
+
+
+The developed Kali-Nova platform brings established penetration-testing utilities together with automated processing, intelligent assistance, risk assessment, and graphical visualization. It provides a centralized environment for authorized security testing, helping users work with multiple tools without having to manage each one separately through its own command-line interface.
+The Event and Port Parsing Engine helps reduce manual review by extracting useful details from tool output, while the Global State Engine keeps assessment information organized in one place. The Dynamic Threat Risk Engine offers insight into potential risks, and the Machine Learning Scenario Advisor provides lightweight assistance for exploring relevant security scenarios.
+The platform’s major components were systematically evaluated through testing that included 82 automated test suites. Taken together, the results indicate that Kali-Nova offers a structured, integrated environment for authorized penetration testing and vulnerability assessment. The system also provides a foundation for future development in automated cybersecurity assessment, intelligent security analysis, and the coordination of integrated security tools.
+
+
+
+
+\section{Detailed Test Plan and Validation}
+\label{ch:detailedtesting}
+
+This section expands the testing approach by describing the objectives, test categories, representative test cases, expected outcomes, and validation considerations for Kali-Nova. The project records that 82 automated test suites were used to evaluate the major components. The tables below provide a structured test plan and examples of the kinds of behavior that should be checked. They should not be interpreted as additional measured results unless the corresponding test was executed and recorded.
+
+\subsection{Testing Objectives}
+
+The principal testing objective is to determine whether the application components behave according to their requirements and communicate correctly with one another. Testing should cover both expected operating conditions and failure conditions. A feature may work in isolation but fail when integrated with another module, so unit testing should be supplemented by integration and end-to-end checks.
+
+The testing objectives are:
+
+\begin{itemize}
+    \item Verify that the application starts and initializes required components.
+    \item Verify that the interface accepts valid inputs and rejects invalid inputs.
+    \item Verify that tool commands are constructed from the selected options.
+    \item Verify that long-running processes do not freeze the interface.
+    \item Verify that output is displayed and processed incrementally.
+    \item Verify that the parser extracts supported data fields correctly.
+    \item Verify that application state is updated consistently.
+    \item Verify that risk values and status indicators respond to available findings.
+    \item Verify that machine learning inference handles valid and invalid inputs.
+    \item Verify that diagnostic guidance is displayed without interrupting normal operation.
+    \item Verify that session and report functions preserve relevant information.
+    \item Verify that errors are communicated clearly and do not unnecessarily terminate the application.
+\end{itemize}
+
+\subsection{Testing Levels}
+
+\subsubsection{Unit Testing}
+Unit testing focuses on checking individual components independently to confirm that each behaves as intended. For example, the parser can be given simulated tool output, and its extracted records can be compared with the expected results. The state engine can then be checked separately to confirm that it stores and updates the information correctly. Testing components in isolation makes it easier to locate errors before they affect other parts of the application.
+\subsubsection{Functional Testing}
+Functional testing checks whether Kali-Nova behaves as users expect when they carry out common tasks. This includes launching the application, choosing an operation, entering the required parameters, starting a process, monitoring its output, and reviewing the results. These checks help confirm that the application’s features work correctly from the user’s perspective and that the steps in each workflow are clear and consistent.
+\subsubsection{Regression Testing}
+Regression testing repeats tests that previously passed after changes have been made to the code. This helps confirm that updates have not disrupted existing functionality. It is particularly important when changing parsing rules, command-generation logic, state structures, or interface components, since an update in one area may affect other connected modules. Re-running these tests helps catch unintended effects early.
+\subsubsection{Usability Testing}
+Usability testing looks at how easily users can understand and work with the application. It considers whether users can find the right controls, follow status information, understand messages, and recover from common input errors. A feature may work correctly from a technical standpoint but still be difficult to use if its labels, feedback, or workflow are unclear. Usability checks help identify these issues and improve the overall experience.
+\subsection{Representative Test Cases}
+The cases below provide a detailed reference for evaluating the system. Each expected result describes how the application is intended to behave and can be compared with the observations recorded during testing. This makes it easier to review whether a test passed, identify unexpected behavior, and document any follow-up changes.
+\subsection{Representative Test Cases}
+The following table brings the test cases together and records the results from both the initial test and the retest. Initial testing helps identify issues or failures, while retesting checks whether the corrective changes have resolved them successfully.
+\begin{longtable}{|c|p{2.5cm}|p{5.2cm}|c|c|}
+\caption{Consolidated Test Case Catalogue with Initial Testing and Retesting}
+\label{tab:test_cases}\\
+\hline
+\textbf{ID} & \textbf{Component} &
+\textbf{Test Input or Action} &
+\textbf{Initial Test} &
+\textbf{Retest} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{Component} &
+\textbf{Test Input or Action} &
+\textbf{Initial Test} &
+\textbf{Retest} \\
+\hline
+\endhead
+
+TC01 & Startup &
+Launch application with missing dependencies, followed by proper configuration. &
+Fail & Pass \\
+\hline
+
+TC02 & Interface &
+Navigate through all main sections. &
+Pass & Pass \\
+\hline
+
+TC03 & Input Validation &
+Submit empty and malformed target values, followed by valid input. &
+Fail & Pass \\
+\hline
+
+TC04 & Command Generation &
+Select a tool and modify its parameters before generating a command. &
+Pass & Pass \\
+\hline
+
+TC05 & Execution &
+Execute an operation with invalid configuration, followed by valid configuration. &
+Fail & Pass \\
+\hline
+
+TC06 & Output Handling &
+Execute operations producing gradual output, warnings, and errors. &
+Pass & Pass \\
+\hline
+
+TC07 & Parser &
+Provide output containing multiple ports, warnings, and unsupported patterns. &
+Pass & Pass \\
+\hline
+
+TC08 & State Engine &
+Add parsed events and process duplicate information. &
+Pass & Pass \\
+\hline
+
+TC09 & Risk Engine &
+Add, modify, and remove test indicators to verify risk calculations. &
+Pass & Pass \\
+\hline
+
+TC10 & ML Advisor &
+Provide valid, incomplete, and invalid feature values. &
+Pass & Pass \\
+\hline
+
+TC11 & Diagnostic Subsystem &
+Provide supported and incomplete vulnerability records. &
+Pass & Pass \\
+\hline
+
+TC12 & Visualization &
+Add, update, and remove parsed port records. &
+Pass & Pass \\
+\hline
+
+TC13 & Session Management &
+Save, reload, and attempt to load an invalid session. &
+Pass & Pass \\
+\hline
+
+TC14 & Reporting &
+Generate reports with and without findings. &
+Pass & Pass \\
+\hline
+
+TC15 & Error Handling &
+Attempt to execute an unavailable tool and interrupt an operation. &
+Pass & Pass \\
+\hline
+
+TC16 & Interface Responsiveness &
+Run a long-running operation while interacting with the application. &
+Pass & Pass \\
+\hline
+
+TC17 & Regression &
+Repeat core operations after code modifications. &
+Pass & Pass \\
+\hline
+
+\end{longtable}
+
+Table~\ref{tab:test_cases} summarizes the functional testing of
+Kalinova. Initial testing identified issues in startup
+configuration, input validation, and operation execution.
+After applying the necessary corrections, these test cases
+were retested successfully. The remaining test cases also
+demonstrated the expected application behavior.
+
+
+
+\subsection{Test Data Preparation}
+
+Test data should be selected to cover common cases, boundary cases, and invalid cases. For parser testing, a small collection of representative tool-output samples is useful because it allows the expected extracted fields to be checked without repeatedly executing a real scan. Samples should include a recognized port, several ports, a closed or filtered port where supported, warning messages, empty output, and unexpected formatting.
+For input validation, test values should include valid addresses, empty strings, malformed addresses, incomplete URLs, and values containing unexpected characters. The exact accepted formats should match the input requirements of the relevant tool. Test data should not contain real credentials or sensitive information.
+For state and reporting tests, use synthetic assessment records with known fields. This allows the output to be checked without exposing confidential information from a real environment.
+
+
+
+\subsection{Expected Result and Actual Observation}
+
+A test case should record its identifier, test environment, preconditions, input, steps, expected result, actual observation, status, and any defect reference. The expected result is defined before execution. The actual observation should be recorded after the test is run, rather than being copied from the expected result.
+
+A simple record can use the following structure:
+
+\begin{verbatim}
+Test ID:
+Component:
+Environment:
+Preconditions:
+Input:
+Execution Steps:
+Expected Result:
+Actual Observation:
+Status:
+Notes or Defect Reference:
+\end{verbatim}
+
+This format improves traceability and helps another person reproduce the test. It also prevents a test plan from being mistaken for proof that every case has passed.
+
+\subsection{Acceptance Criteria}
+
+The application can be considered ready for a demonstration when the essential workflow operates consistently in the intended environment. Acceptance should consider the following criteria:
+
+\begin{itemize}
+    \item The application opens in the configured environment.
+    \item The primary interface controls are usable.
+    \item Valid inputs can be submitted and invalid inputs are handled clearly.
+    \item A permitted test operation can be initiated.
+    \item Execution output is visible to the user.
+    \item Supported output patterns are extracted correctly.
+    \item State and visualization components reflect parsed information.
+    \item Errors are communicated without unnecessary application termination.
+    \item Session or report functions operate as implemented.
+    \item Known limitations are documented for the project demonstration.
+\end{itemize}
+
+Acceptance criteria should be adjusted to the actual scope of the delivered implementation. Features that are planned but not implemented should be recorded as future work rather than treated as completed functionality.
+
+\subsection{Defect Recording and Resolution}
+
+When a test fails, the failure should be documented with enough information to reproduce it. Useful details include the operating system, dependency versions, selected tool, input values, steps performed, relevant log output, and the expected and observed behavior. Sensitive information should be removed before logs are shared.
+
+Defects can be grouped into interface problems, input-validation problems, command-generation problems, process-execution problems, parsing problems, state-consistency problems, visualization problems, and reporting problems. After a correction is made, the original failing test should be repeated. Related tests should also be repeated to check whether the change has caused a regression. This is especially important for shared functions such as parsing, state updates, and report generation.
+
+\subsection{Testing Limitations}
+
+Testing results depend on the variety and quality of the test cases, the configuration of the test environment, and the versions of external security tools. A test that passes with one output format may not cover every version of the same tool. Similarly, successful operation in a laboratory environment does not guarantee identical behavior across all Linux distributions or production networks.
+
+The stated total of 82 automated test suites indicates the scale of the recorded automated evaluation, but a suite count alone does not provide a complete measure of quality. Test coverage, assertion quality, failure handling, and reproducibility are also important. Future evaluations should record coverage information and preserve test logs where practical.
+
+\subsection{Testing Summary}
+
+The expanded test plan provides a structured method for validating the major Kali-Nova components. Unit, integration, functional, regression, and usability testing examine different aspects of the system. The detailed catalogue supplies representative inputs and expected outcomes that can be used for repeatable validation.
+
+The test plan should be maintained alongside the implementation. Whenever a tool integration, parser pattern, state field, risk rule, or interface component changes, the relevant tests should be reviewed and repeated. This helps preserve reliability as the platform develops.
+
+
+\chapter{Conclusion}
+
+
+Kali-Nova is a single, user-friendly desktop platform that makes penetration testing and vulnerability assessment easier to manage. In the usual workflow, a tester moves between command-line tools, types commands, reads text output and collects findings from several stages by hand. Kali-Nova reduces this fragmentation with one graphical interface that covers tool execution, live monitoring, automated analysis, risk assessment, intelligent assistance and visualisation, giving a more connected way to carry out an authorised assessment and review its results.
+Developed with Python and PyQt6, Kali-Nova uses an asynchronous architecture that allows security operations to run without freezing the main interface. Users can start an operation, follow its progress, and continue interacting with the application while it runs. The platform integrates commonly used cybersecurity tools and offers guided command execution to help make the process more organized and approachable. Behind the interface, the Global State Engine keeps track of information associated with the current assessment. The Event and Port Parsing Engine processes tool output and extracts useful details, including discovered ports, services, events, and security indicators. By organizing these details for other application components, the system reduces the need to manually review large amounts of command-line output.
+Kali-Nova also includes a Dynamic Threat Risk Engine that organizes identified security risks and helps users review their potential significance. The Machine Learning Scenario Advisor provides lightweight assistance for exploring or understanding security-testing scenarios. In addition, the AI Copilot Diagnostic Subsystem supports vulnerability interpretation and can offer remediation guidance for users to evaluate. CVSS v3.1-based analysis provides a standardized reference for assessing vulnerability severity, helping users understand the relative importance of identified issues. These features are intended to support the assessment process; the findings and recommendations still need to be reviewed in the context of the system being tested.
+Graphical visualization is another important part of the platform. The dashboard includes a real-time network port matrix, radar-based network visualization, and dynamic risk indicators. These visual elements help present assessment information in a way that is easier to scan and understand than raw text alone. They can help users notice discovered ports, review network-related findings, and maintain awareness of the security information collected during an assessment. Kali-Nova also includes session history and report-generation features. These allow users to keep records of earlier assessments and organize important findings so they can be reviewed and referenced later.
+The project shows that established penetration-testing tools can be combined with automation, intelligent assistance, risk assessment and graphics to give a better structured testing environment. With everything in one application, users spend less effort switching between tools and can manage the stages of an authorised assessment from one place. It also gives a consistent way to follow execution, process results, review risks and keep records in order.
+Students and cybersecurity learners may find it especially useful, because the guided workflow and visual presentation make it easier to see how an operation relates to its results. Experienced users get a convenient place to monitor several parts of an assessment at once. In both cases the platform is meant for authorised testing and keeps the abilities of the underlying tools.
+To conclude, Kali-Nova is a practical way of bringing security tools, automated analysis, intelligent assistance, risk assessment and visualisation together. It aims to make penetration testing more organised, understandable and efficient without giving up the flexibility of established utilities. Its modular design also leaves a good base for future work.
+
+
+  
+
+
+% =========================================================
+% ADDITIONAL PROJECT CONTENT
+% =========================================================
+
+\section{Maintenance, Troubleshooting, and Future Development}
+\label{ch:maintenance}
+
+This chapter discusses maintenance practices, common troubleshooting approaches, potential improvements, and considerations for extending Kali-Nova. A desktop cybersecurity platform depends on both its own modules and external utilities, so a systematic maintenance process is important for keeping the application understandable and reliable.
+
+\subsection{Maintenance Objectives}
+
+Maintenance aims to preserve the behavior of existing features while allowing the application to evolve. It includes correcting defects, adapting to changes in external tools, improving usability, updating dependencies, and documenting modifications. A modular design supports these tasks by separating the user interface, process execution, parsing, risk analysis, and reporting responsibilities.
+
+Maintenance work should be performed in a controlled way. Before modifying a component, its inputs, outputs, dependencies, and relationships with other components should be understood. After a change, the relevant unit tests and integration tests should be repeated.
+
+\newpage
+\subsection{Dependency Maintenance}
+
+Kali-Nova uses Python and PyQt6 and may invoke external security utilities. Dependency maintenance therefore includes both Python packages and system-level tools. Updates should be tested in a development environment before they are introduced into a project demonstration or stable release.
+
+A dependency record should include the package or utility name, installed version, purpose, installation method, and any known compatibility requirement. This record helps explain differences between two environments and simplifies the reproduction of bugs.
+
+\subsubsection{Updating Python Packages}
+
+Python package updates can introduce changes in APIs, behavior, or compatibility. Dependencies should not be updated blindly in the middle of an assessment or demonstration. A safer process is to record the current environment, update a controlled copy, run the test suite, and compare the results before adopting the change.
+
+\subsubsection{Updating External Security Tools}
+
+External tools may change their command-line options or output formats between releases. These changes can affect command generation and regular-expression-based parsing. When a tool is updated, representative output should be captured in an authorized test environment and the relevant parser tests should be repeated.
+
+\subsection{Troubleshooting Approach}
+
+Troubleshooting should proceed from the simplest possible cause to more complex causes. The first step is to identify whether the issue affects application startup, input validation, process execution, output parsing, state management, visualization, or report generation. Logs and reproducible test cases should then be used to narrow down the source of the problem.
+
+A useful troubleshooting sequence is:
+
+\begin{enumerate}
+    \item Reproduce the problem with a clearly documented sequence.
+    \item Record the environment and dependency versions.
+    \item Identify the component in which the problem first appears.
+    \item Examine error messages and relevant application logs.
+    \item Compare the actual input and output with the expected format.
+    \item Apply a small, isolated correction.
+    \item Repeat the failing test and related regression tests.
+    \item Document the cause and the resolution.
+\end{enumerate}
+\newpage
+\subsection{Common Problems and Possible Checks}
+
+\begin{longtable}{|p{3.3cm}|p{5.0cm}|p{5.0cm}|}
+\caption{Troubleshooting Reference}\\
+\hline
+\textbf{Problem} & \textbf{Possible Cause} & \textbf{Suggested Check}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Problem} & \textbf{Possible Cause} & \textbf{Suggested Check}\\
+\hline
+\endhead
+Application does not start & Missing dependency or incorrect environment & Check the startup output and confirm the intended Python environment is active.\\
+\hline
+A tool cannot be launched & Utility is not installed or cannot be located & Verify the utility installation and executable path.\\
+\hline
+Command fails immediately & Invalid parameter or target format & Check the selected tool, required arguments, and input validation.\\
+\hline
+Interface appears frozen & Work may be running on the interface thread & Inspect the execution architecture and ensure long-running work uses the intended asynchronous mechanism.\\
+\hline
+No output is displayed & Process produces no output or output is not forwarded & Check process output capture, signal handling, and the selected command.\\
+\hline
+Port is missing from the matrix & Output format does not match a parser pattern & Compare the raw output with the supported parser patterns and add a regression sample if required.\\
+\hline
+Incorrect state is displayed & State update or event handling issue & Inspect the parsed record and the sequence of state updates.\\
+\hline
+Risk indicator does not change & Input indicators or update signal may be missing & Check the risk calculation inputs and the event that refreshes the display.\\
+\hline
+Report omits information & Data is not passed to the report generator & Check the report input structure and the selected fields.\\
+\hline
+Session cannot be restored & Incompatible or incomplete saved data & Check the session format and provide a clear message for unsupported records.\\
+\hline
+\end{longtable}
+
+\tabledescription{Table \thetable\ shows a reference for common issues and the corresponding troubleshooting information described in the report.}
+
+
+The table lists diagnostic possibilities rather than asserting that every problem has occurred in the current implementation. The actual cause should be confirmed through logs and reproducible tests.
+
+\subsection{Logging and Diagnostic Information}
+Kali-Nova’s desktop-based architecture could be packaged to make installation easier in supported environments. Any deployment package should clearly explain the system requirements, included dependencies, external tool requirements, and platform-specific limitations. Packaging the application should not suggest that every security utility is bundled with it or available on every operating system.
+A future portable configuration could keep user preferences separate from the application code. It should also provide a clear way to update configuration settings without overwriting existing session records. To help avoid installation problems, setup and upgrade procedures should be tested in clean environments. This can reveal missing dependencies or other issues that may not be obvious on a developer’s machine.
+\subsection{Long-Term Development Roadmap}
+A practical roadmap can guide future development by addressing improvements in manageable stages:
+\begin{enumerate}
+\item \textbf{Stability:} Improve input validation and error handling, and expand regression testing to help prevent existing features from breaking after updates.
+\item \textbf{Maintainability:} Document how modules interact and use consistent interfaces for integrating security tools.
+\item \textbf{Parsing Quality:} Expand test coverage to include the supported output formats and a wider range of tool responses.
+\item \textbf{Evaluation:} Clearly document the rules used for risk assessment and evaluate machine learning behaviour against defined test cases.
+\item \textbf{Usability:} Clarify user guidance, improve accessibility, and help users interpret assessment results.
+\item \textbf{Reporting:} Improve the structure of exported reports and strengthen the handling of sensitive information.
+\item \textbf{Extensibility:} Add support for more tools and deployment options only after compatibility has been carefully tested.
+\end{enumerate}
+This staged roadmap gives priority to reliability and reproducibility before introducing more complex capabilities. It also makes it possible to test and validate each improvement on its own, helping ensure that new features do not undermine existing functionality.
+\subsection{Chapter Summary}
+This chapter has covered maintenance practices, troubleshooting, security considerations, and potential future improvements for Kali-Nova. Regular dependency checks, well-organised logs, version control, and regression testing can all help maintain the application’s reliability over time. Further work on parsing, risk evaluation, machine learning, AI diagnostics, reporting, accessibility, and deployment could extend the platform while preserving its modular design.
+The proposed roadmap also emphasises that new features should come with clearly documented requirements and repeatable tests. By following this approach, future development can be evaluated consistently and potential issues identified earlier. This can help Kali-Nova grow into a more reliable, maintainable, and user-friendly platform for authorised cybersecurity assessment.
+\begin{thebibliography}{00}
+
+\bibitem{ref1}
+T. Sommestad, M. Ekstedt, and H. Holm, ``The cyber security modelling language: A tool for assessing the vulnerability of enterprise system architectures,'' 
+\textit{IEEE Systems Journal}, vol. 7, no. 3, pp. 363--373, 2013.
+
+\bibitem{ref2}
+G. Weidman, 
+\textit{Penetration Testing: A Hands-On Introduction to Hacking}. 
+San Francisco, CA, USA: No Starch Press, 2014.
+
+\bibitem{ref3}
+C. Sarraute, O. Buffet, and J. Hoffmann, ``POMDPs make better hackers: Accounting for uncertainty in penetration testing,'' 
+in \textit{Proc. 26th AAAI Conf. Artificial Intelligence}, 2012, pp. 1816--1824.
+
+\bibitem{ref4}
+S. Zhou, J. Liu, D. Hou, X. Zhong, and Y. Zhang, 
+``Autonomous penetration testing based on reinforcement learning: A survey,'' 
+\textit{Computers \& Security}, vol. 129, p. 103194, 2023.
+
+\bibitem{ref5}
+A. Rahim, S. A. Ghafoor, and M. Tariq, 
+``Automated attack surface reduction for enterprise networks,'' 
+\textit{IEEE Transactions on Network and Service Management}, 
+vol. 18, no. 4, pp. 4102--4114, 2021.
+
+\bibitem{ref6}
+A. Ismail, M. A. Kabir, and S. Islam, 
+``Security orchestration, automation, and response (SOAR): A survey,'' 
+\textit{IEEE Access}, vol. 8, pp. 185850--185868, 2020.
+
+\bibitem{ref7}
+M. A. Ferrag, M. Ndhlovu, N. Tihanyi, L. C. Cordeiro, M. Debbah, and T. Lupu, 
+``Generative AI and large language models for cyber security: All insights you need,'' 
+\textit{IEEE Communications Surveys \& Tutorials}, 2024.
+
+\bibitem{ref8}
+G. Deng, Y. Liu, V. Mayoral-Vilches, P. Liu, Y. Li, Y. Xu, T. Zhang, Y. Liu, M. Pinzger, and S. Rass, 
+``PentestGPT: Evaluating and harnessing large language models for automated penetration testing,'' 
+in \textit{Proc. USENIX Security Symposium}, 2024.
+
+\bibitem{ref9}
+Forum of Incident Response and Security Teams (FIRST), 
+\textit{Common Vulnerability Scoring System Version 3.1: Specification Document}, 2019.
+
+\bibitem{ref10}
+G. Lyon, 
+\textit{Nmap Network Scanning: The Official Nmap Project Guide to Network Discovery and Vulnerability Scanning}. 
+Insecure.Com LLC, 2023.
+
+\bibitem{ref11}
+B. Damele and M. Stampar, 
+``sqlmap: Automatic SQL injection and database takeover tool,'' 
+GitHub Repository, 2020.
+
+\bibitem{ref12}
+van Hauser and D. Maciejak, 
+``THC-Hydra: A very fast network logon cracker,'' 
+GitHub Repository, 2021.
+
+\end{thebibliography}
+%-----------------------------------------
+% PROFILE OF GUIDE AND TEAM MEMBERS
+%-----------------------------------------
+
+\newpage
+\clearpage
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large\bfseries PROFILE OF TEAM MEMBERS AND GUIDE}
+\end{center}
+
+\vspace{-0.5cm}
+
+% ---------------- TEAM MEMBERS ----------------
+
+\begin{center}
+    {\large\bfseries Team Members}
+\end{center}
+
+\vspace{0.3cm}
+% Student 1 - Ashaya
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \includegraphics[width=2.7cm,height=3.2cm,keepaspectratio]{poojams.jpeg}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.70\textwidth}
+    \textbf{\large POOJA}
+
+    \textbf{USN:} 4JK23CI036
+
+    \textbf{Email:} poojajagadeesh2005@gmail.com
+
+    \textbf{WhatsApp:} 74112 43478
+\end{minipage}
+
+\vspace{0.35cm}
+
+% Student 2 - Aimaan
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \includegraphics[width=2.7cm,height=3.2cm,keepaspectratio]{prajwal.jpeg}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.70\textwidth}
+    \textbf{\large PRAJWAL R POOJARY}
+
+    \textbf{USN:} 4JK23CI037
+
+    \textbf{Email:} prajwal.r.poojary11@gmail.com
+
+    \textbf{WhatsApp:} 81472 59321
+\end{minipage}
+
+\vspace{0.35cm}
+
+% Student 3 - Sameeksha
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \includegraphics[width=2.7cm,height=3.2cm,keepaspectratio]{shravyas.jpeg}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.70\textwidth}
+    \textbf{\large SHRAVYASHREE M S}
+
+    \textbf{USN:} 4JK23CI053
+
+    \textbf{Email:} shravyashreems297@gmail.com
+
+    \textbf{WhatsApp:} 63624 69456
+\end{minipage}
+
+\vspace{0.35cm}
+
+% Student 4 - Shafeel
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \includegraphics[width=2.7cm,height=3.2cm,keepaspectratio]{shreyank.jpeg}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.70\textwidth}
+    \textbf{\large SHREYANK}
+
+    \textbf{USN:} 4JK23CI054
+
+    \textbf{Email:} shreyankganiga@gmail.com
+
+    \textbf{WhatsApp:} 74831 02437
+\end{minipage}
+\vspace{0.5cm}
+\hrule
+\vspace{0.4cm}
+
+% ---------------- GUIDE / HOD ----------------
+
+\begin{center}
+    {\large\bfseries  Project Guide}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \includegraphics[width=3cm,height=4cm,keepaspectratio]{harshitha.jpeg}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.70\textwidth}
+    \textbf{\large Ms. Harshitha Amin}
+Ms. Harshitha Amin completed her M.Tech from NMAM Institute of Technology, Nitte. She is currently serving as an Assistant Professor, with 7 months of teaching experience and 2.5 years of prior industry experience in the IT sector as a Software Developer and Software Tester.  She has practical knowledge of software development methodologies and testing processes. With a blend of academic knowledge and industrial experience, she is passionate about teaching, mentoring students, and guiding them in developing their technical skills and successfully completing academic projects.
+
+    \textbf{Email:} harshitha@ajiet.edu.in
+
+    \textbf{WhatsApp:} 9900987574
+   
+\end{minipage}
+
+\clearpage
+\end{document}
